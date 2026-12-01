@@ -298,7 +298,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
         </div>
       <div class="chap c4">
           <svg viewBox="0 0 24 24" fill="#ffc93c"><rect x="2" y="7" width="20" height="2.2" rx="1"/><rect x="3" y="12.5" width="18" height="2" rx="1"/><rect x="10" y="4" width="4" height="15" rx="2"/><rect x="8" y="18" width="8" height="2" rx="1"/><circle cx="12" cy="3" r="1.6" fill="#fff"/></svg>
-          <span class="tag">Chapter 4 · 3D · Training</span><h2>Sky Raiders</h2>
+          <span class="tag">Chapter 4 · 3D · Training · v32</span><h2>Sky Raiders</h2>
           <p>Fly a First World War biplane anywhere over an enemy island in 3D. Strafe trenches, bomb the guns, dogfight, and bring down the zeppelin.</p>
           <span class="stars" id="ch4Info"></span>
           <div class="row2"><button class="go" id="ch4Btn" type="button">Fly</button><button class="ghost" id="ch4Reset" type="button" hidden>Mission 1</button></div>
@@ -3219,7 +3219,7 @@ function aiPilotDir(){const A4=SKY,p=A4.p,T=THREE,P=p.pos;let c=null,R=0,alt=0;
   if(!c){c={x:0,z:0};R=ISL.R*.72;alt=130}
   const rx=P.x-c.x,rz=P.z-c.z,rl=Math.hypot(rx,rz)||1,k=clamp((rl-R)/R,-1,1),ga=Math.max(0,gH(P.x,P.z)),a2=Math.max(alt,ga+50);
   return new T.Vector3(-rz/rl-k*rx/rl*1.3,clamp((a2-P.y)*.02,-.3,.35),rx/rl-k*rz/rl*1.3).normalize()}
-function gunBlocked(y,pt){const fromFront=Math.abs(((y%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI);return fromFront>Math.PI-.1&&pt<.04&&pt>-.2}
+function gunBlocked(y,pt){const fromFront=Math.abs(((y%(2*Math.PI))+3*Math.PI)%(2*Math.PI)-Math.PI);return false}
 function gaimDir(){const g=SKY.gaim;return new THREE.Vector3(Math.sin(g.yaw)*Math.cos(g.pitch),Math.sin(g.pitch),Math.cos(g.yaw)*Math.cos(g.pitch))}
 const ORD={circle:'circle the island',target:'circle the target',straight:'fly straight',home:'return and land'};
 function setSeat(seat){const A4=SKY;if(!A4.spec||!A4.spec.gunner)seat='pilot';A4.seat=seat;A4.gview=0;
