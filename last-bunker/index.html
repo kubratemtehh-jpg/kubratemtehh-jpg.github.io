@@ -300,7 +300,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
         </div>
       <div class="chap c4">
           <svg viewBox="0 0 24 24" fill="#ffc93c"><rect x="2" y="7" width="20" height="2.2" rx="1"/><rect x="3" y="12.5" width="18" height="2" rx="1"/><rect x="10" y="4" width="4" height="15" rx="2"/><rect x="8" y="18" width="8" height="2" rx="1"/><circle cx="12" cy="3" r="1.6" fill="#fff"/></svg>
-          <span class="tag">Chapter 4 · 3D · Training · v36</span><h2>Sky Raiders</h2>
+          <span class="tag">Chapter 4 · 3D · Training · v37</span><h2>Sky Raiders</h2>
           <p>Fly a First World War biplane anywhere over an enemy island in 3D. Strafe trenches, bomb the guns, dogfight, and bring down the zeppelin.</p>
           <span class="stars" id="ch4Info"></span>
           <div class="row2"><button class="go" id="ch4Btn" type="button">Fly</button><button class="ghost" id="ch4Reset" type="button" hidden>Mission 1</button></div>
@@ -3246,7 +3246,11 @@ function drawGauges(ck,A4){const c=ck.userData.cv.getContext('2d'),p=A4.p,W=1024
 function aiPilotDir(){const A4=SKY,p=A4.p,T=THREE,P=p.pos;let c=null,R=0,alt=0;
   if(A4.order==='home'){const d=Math.hypot(P.x-HOME.x,P.z-HOME.z);if(d<480&&!A4.auto&&!A4.end)startLanding();return new T.Vector3(HOME.x-P.x,clamp((80-P.y)*.02,-.3,.3)*Math.hypot(HOME.x-P.x,HOME.z-P.z),HOME.z-P.z).normalize()}
   if(A4.order==='straight'){const f=fwdOf(p.q),fl=Math.hypot(f.x,f.z)||1,ga=Math.max(0,gH(P.x+f.x/fl*80,P.z+f.z/fl*80));return new T.Vector3(f.x/fl,clamp((Math.max(A4.holdAlt,ga+45)-P.y)*.02,-.3,.3),f.z/fl).normalize()}
-  if(A4.order==='target'){let t=A4.otgt;if(!t||t.dead){t=A4.otgt=A4.targets.filter(q=>q.prim&&!q.dead&&q.type!=='zep').sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0]||null}if(t){c={x:t.x,z:t.z};R=150;alt=Math.max(gH(t.x,t.z),0)+85}}
+  if(A4.order==='target'&&(A4.mt==='defend'||A4.mt==='escort')){const live=A4.targets.filter(q=>!q.dead&&((q.type==='gotha'&&!(q.wait>A4.time))||q.type==='fighter')),pr=A4.mt==='defend'?live.filter(q=>q.type==='gotha'):[],L=pr.length?pr:live;
+    const t=L.sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(t){c={x:t.x,z:t.z};R=Math.hypot(t.x-P.x,t.z-P.z)>400?40:85;alt=Math.max(gH(t.x,t.z)+45,t.y+4)}}
+  if(A4.order==='circle'&&A4.mt==='defend'){c={x:HOME.x,z:HOME.z};R=230;alt=Math.max(105,gH(HOME.x,HOME.z)+90)}
+  if(A4.order==='circle'&&A4.mt==='escort'&&A4.esc&&!A4.esc.dead){const E=A4.esc;c={x:E.pos.x+E.v.x*5,z:E.pos.z+E.v.z*5};R=110;alt=E.pos.y+12}
+  if(!c&&A4.order==='target'){let t=A4.otgt;if(!t||t.dead){t=A4.otgt=A4.targets.filter(q=>q.prim&&!q.dead&&q.type!=='zep').sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0]||null}if(t){c={x:t.x,z:t.z};R=150;alt=Math.max(gH(t.x,t.z),0)+85}}
   if(!c){c={x:0,z:0};R=ISL.R*.72;alt=130}
   const rx=P.x-c.x,rz=P.z-c.z,rl=Math.hypot(rx,rz)||1,k=clamp((rl-R)/R,-1,1),ga=Math.max(0,gH(P.x,P.z)),a2=Math.max(alt,ga+50);
   return new T.Vector3(-rz/rl-k*rx/rl*1.3,clamp((a2-P.y)*.02,-.3,.35),rx/rl-k*rz/rl*1.3).normalize()}
@@ -3254,9 +3258,11 @@ function gunBlocked(y,pt){const fromFront=Math.abs(((y%(2*Math.PI))+3*Math.PI)%(
 function gaimDir(){const g=SKY.gaim;return new THREE.Vector3(Math.sin(g.yaw)*Math.cos(g.pitch),Math.sin(g.pitch),Math.cos(g.yaw)*Math.cos(g.pitch))}
 const ORD={circle:'circle the island',target:'circle the target',straight:'fly straight',home:'return and land'};
 function setSeat(seat){const A4=SKY;if(!A4.spec||!A4.spec.gunner)seat='pilot';A4.seat=seat;A4.gview=0;
-  if(seat==='gunner'){A4.order=A4.order||'circle';A4.holdAlt=Math.max(80,A4.p.pos.y);A4.gaim=A4.gaim||{yaw:Math.PI,pitch:.12};A4.firing=false;toast('You are the gunner','Pilot: '+ORD[A4.order])}else{A4.aimDir=null;A4.firing=false;toast('You are the pilot','')}
+  if(seat==='gunner'){A4.order=A4.order||'circle';ordLabels();A4.holdAlt=Math.max(80,A4.p.pos.y);A4.gaim=A4.gaim||{yaw:Math.PI,pitch:.12};A4.firing=false;toast('You are the gunner','Pilot: '+ORD[A4.order])}else{A4.aimDir=null;A4.firing=false;toast('You are the pilot','')}
   $('aOrders').hidden=seat!=='gunner';$('aCrew').textContent=seat==='gunner'?'TAKE CONTROLS':'GUNNER';updOrders()}
-function updOrders(){for(const b of $('aOrders').querySelectorAll('button'))b.classList.toggle('on',b.dataset.o===SKY.order)}
+function ordLabels(){const m=SKY.mt;ORD.circle=m==='defend'?'circle our airfield':m==='escort'?'circle the bomber':'circle the island';ORD.target=m==='defend'?'chase the bombers':m==='escort'?'chase enemy planes':'circle the target';
+  const bt=$('aOrders').querySelectorAll('button');if(bt[0]){bt[0].textContent=m==='defend'?'Circle airfield':m==='escort'?'Circle bomber':'Circle island';bt[1].textContent=m==='defend'?'Chase bombers':m==='escort'?'Chase fighters':'Circle target'}}
+function updOrders(){ordLabels();for(const b of $('aOrders').querySelectorAll('button'))b.classList.toggle('on',b.dataset.o===SKY.order)}
 
 function strutBetween(g,a,b,m,r){const T=THREE,len=a.distanceTo(b),o=new T.Mesh(strutGeo(len,r||.06),m);o.position.copy(a).add(b).multiplyScalar(.5);const d=b.clone().sub(a).normalize();o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d);g.add(o);return o}
 function tailUnit(g,sp,tz,ty,mTop,mUnd,S){const T=THREE,add=(geo,m,x,y,z,rx,ry,rz)=>{const o=new T.Mesh(geo,m);o.position.set(x||0,y||0,z||0);o.rotation.set(rx||0,ry||0,rz||0);g.add(o);return o};
@@ -3547,8 +3553,8 @@ function runAuto(dt){const A4=SKY,p=A4.p,au=A4.auto,T=THREE;au.t+=dt;const gy=3.
 // ----- effects / damage -----
 function airFx(kind,x,y,z,s,col){const T=THREE,op={boom:1,smoke:.7,flak:.9,dust:.75,splash:.85,flash:1,col:.62,fire:.9}[kind],c={boom:'#ffa040',smoke:'#6a6866',flak:'#1e1e20',dust:'#b9a27a',splash:'#eef8ff',flash:'#ffe8a0',col:'#2c2a29',fire:'#ff7a20'}[kind];
   const hot=kind==='boom'||kind==='fire'||kind==='flash',m=new T.Sprite(new T.SpriteMaterial({map:hot?air3.tx.flare0:air3.tx.puff,color:col||c,transparent:true,opacity:op,depthWrite:false,blending:hot?T.AdditiveBlending:T.NormalBlending,rotation:Math.random()*6.28}));m.userData.op=op;m.position.set(x,y,z);m.scale.setScalar(s*.3*(hot?2.2:1.9));m.userData.k=hot?2.2:1.9;SKY.scene.add(m);
-  SKY.fx.push({m,kind,t:0,life:{boom:.45,flak:1.6,dust:.5,splash:.9,flash:.06,col:5,fire:.5}[kind]||1.8,s,vy:kind==='smoke'?rnd(3,6):kind==='col'?rnd(4,7):kind==='fire'?3:kind==='flak'?.6:kind==='splash'?4:0});if(SKY.fx.length>260){const o=SKY.fx.shift();SKY.scene.remove(o.m);o.m.material.dispose()}}
-function blast3(x,y,z,s){if(y<.5&&gH(x,z)<0){airFx('splash',x,.5,z,s*1.3);airFx('splash',x,1,z,s*.8);return}airFx('boom',x,y+1,z,s);for(let i=0;i<3;i++)airFx('smoke',x+rnd(-s,s)*.4,y+1+i,z+rnd(-s,s)*.4,s*.8);airFx('dust',x,y+.5,z,s*1.4,SKY.P.mud)}
+  if(!SKY.fx){SKY.scene&&SKY.scene.remove(m);return}SKY.fx.push({m,kind,t:0,life:{boom:.45,flak:1.6,dust:.5,splash:.9,flash:.06,col:5,fire:.5}[kind]||1.8,s,vy:kind==='smoke'?rnd(3,6):kind==='col'?rnd(4,7):kind==='fire'?3:kind==='flak'?.6:kind==='splash'?4:0});if(SKY.fx.length>260){const o=SKY.fx.shift();SKY.scene.remove(o.m);o.m.material.dispose()}}
+function blast3(x,y,z,s){if(!SKY.P||!SKY.fx)return;if(y<.5&&gH(x,z)<0){airFx('splash',x,.5,z,s*1.3);airFx('splash',x,1,z,s*.8);return}airFx('boom',x,y+1,z,s);for(let i=0;i<3;i++)airFx('smoke',x+rnd(-s,s)*.4,y+1+i,z+rnd(-s,s)*.4,s*.8);airFx('dust',x,y+.5,z,s*1.4,SKY.P.mud)}
 function hurtT(t,d,bomb){if(t.dead)return;if(t.type==='zep'&&t.guns&&t.guns.some(g=>!g.dead)&&!bomb)d*=.7;t.hp-=d;t.flash=.12;
   if(t.hp<=0){t.dead=true;SKY.kills++;const pay=t.pts*(SKY.camp?3:5);SKY.score+=pay;if(t.prim)SKY.primDown++;
     const big={dump:14,inf:2,fighter:9,zep:30,zgun:5,boat:10,gotha:14}[t.type]||8;if(['fighter','gotha','zep'].includes(t.type))SKY.airKills=(SKY.airKills||0)+1;if(t.type==='zep')SKY.zepKill=1;
@@ -3588,7 +3594,7 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
   else{
     // inputs → pitch (ip) and roll (ir)
     let ip=0,ir=0;const k=A4.keys;A4.kbT-=dt;if(A4.kbT>0||A4.stick||isTouch||!A4.mouse||A4.seat==='gunner')A4.aim=null;
-    if(A4.seat==='gunner'){A4.aimDir=aiPilotDir();{const d=A4.aimDir,st=A4.spec.stall,lim=p.s<st+4?-.07:clamp((p.s-st-4)*.025,0,.14);d.y=clamp(d.y,-.25,lim);d.normalize()}if(A4.order!=='home')p.th=A4.order==='target'?.85:.92}
+    if(A4.seat==='gunner'){A4.aimDir=aiPilotDir();{const d=A4.aimDir,st=A4.spec.stall,lim=p.s<st+4?-.07:clamp((p.s-st-4)*.025,0,.14);d.y=clamp(d.y,-.25,lim);d.normalize()}if(A4.order!=='home'){const far=(A4.mt==='defend'||A4.mt==='escort')&&(A4.order==='target'||(A4.mt==='escort'&&A4.order==='circle'&&A4.esc&&Math.hypot(p.pos.x-A4.esc.pos.x,p.pos.z-A4.esc.pos.z)>180));p.th=far?1:A4.order==='target'?.85:.92}}
     if(A4.aimDir){({ip,ir}=steerTo(A4.aimDir))}
     else if(A4.kbT>0||A4.stick){const sx=A4.stick?A4.input.x:(k.KeyD||k.ArrowRight?1:0)-(k.KeyA||k.ArrowLeft?1:0),sy=A4.stick?A4.input.y:((k.KeyW||k.ArrowUp?1:0)-(k.KeyS||k.ArrowDown?1:0))*(A4.inv?-1:1);
       ir=clamp((sx*1.05-bankOf(p.q))*2,-1,1);ip=sy+Math.abs(sx)*.22;if(Math.abs(sy)<.08)ip+=-fwdOf(p.q).y*2.6}
