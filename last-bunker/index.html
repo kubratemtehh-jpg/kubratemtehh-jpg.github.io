@@ -251,7 +251,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
     <div class="btns"><button class="go" id="hgFly" type="button">Fly</button><button class="ghost" id="hgBack" type="button">Back</button></div></div></div>
   <div class="menu" id="airLoad" hidden><div class="card"><h1>Sky Raiders</h1><p id="airLoadTxt">Loading…</p><div class="btns"><button class="ghost" id="airLoadBack" type="button" hidden>Back</button></div></div></div>
   <div class="menu" id="airEnd" hidden><div class="card"><h1 id="aeTitle"></h1><p id="aeInfo"></p><div id="aePay" class="payBox"></div>
-    <div class="btns"><button class="go" id="aeNext" type="button">Next mission</button><button class="ghost" id="aeRetry" type="button">Replay</button><button class="ghost" id="aeMenu" type="button">Menu</button></div></div></div>
+    <div class="btns"><button class="go" id="aeNext" type="button">Next mission</button><button class="ghost" id="aeRetry" type="button">Replay</button><button class="ghost" id="aeFree" type="button">Keep flying</button><button class="ghost" id="aeMenu" type="button">Menu</button></div></div></div>
   <div class="hud" id="hud3" hidden>
     <div class="chip" id="cl">
       <span class="lbl">Territory</span>
@@ -300,7 +300,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
         </div>
       <div class="chap c4">
           <svg viewBox="0 0 24 24" fill="#ffc93c"><rect x="2" y="7" width="20" height="2.2" rx="1"/><rect x="3" y="12.5" width="18" height="2" rx="1"/><rect x="10" y="4" width="4" height="15" rx="2"/><rect x="8" y="18" width="8" height="2" rx="1"/><circle cx="12" cy="3" r="1.6" fill="#fff"/></svg>
-          <span class="tag">Chapter 4 · 3D · Training · v39</span><h2>Sky Raiders</h2>
+          <span class="tag">Chapter 4 · 3D · Training · v40</span><h2>Sky Raiders</h2>
           <p>Fly a First World War biplane anywhere over an enemy island in 3D. Strafe trenches, bomb the guns, dogfight, and bring down the zeppelin.</p>
           <span class="stars" id="ch4Info"></span>
           <div class="row2"><button class="go" id="ch4Btn" type="button">Fly</button><button class="ghost" id="ch4Reset" type="button" hidden>Mission 1</button></div>
@@ -3244,7 +3244,7 @@ function drawGauges(ck,A4){const c=ck.userData.cv.getContext('2d'),p=A4.p,W=1024
   c.fillText(`AMMO ${Math.round(p.ammo)}`,472,135);c.fillText(`BOMBS ${p.bombs}`,472,162);const vs=p.v.y*2;c.fillStyle=vs>=0?'#7dff9e':'#ff8a6a';c.font='800 22px Rubik,system-ui';c.fillText(`${vs>=0?'▲':'▼'} ${Math.abs(vs).toFixed(1)}`,472,198);c.fillStyle='#d8cfa8';c.font='600 14px Rubik,system-ui';c.fillText('CLIMB m/s',472,220);
   ck.userData.tex.needsUpdate=true}
 function aiPilotDir(){const A4=SKY,p=A4.p,T=THREE,P=p.pos;let c=null,R=0,alt=0;
-  if(A4.order==='home'){const d=Math.hypot(P.x-HOME.x,P.z-HOME.z);if(d<480&&!A4.auto&&!A4.end)startLanding();return new T.Vector3(HOME.x-P.x,clamp((80-P.y)*.02,-.3,.3)*Math.hypot(HOME.x-P.x,HOME.z-P.z),HOME.z-P.z).normalize()}
+  if(A4.order==='home'){const d=Math.hypot(P.x-HOME.x,P.z-HOME.z);if(d<480&&!A4.auto&&(!A4.end||A4.free))startLanding();return new T.Vector3(HOME.x-P.x,clamp((80-P.y)*.02,-.3,.3)*Math.hypot(HOME.x-P.x,HOME.z-P.z),HOME.z-P.z).normalize()}
   if(A4.order==='straight'){const f=fwdOf(p.q),fl=Math.hypot(f.x,f.z)||1,ga=Math.max(0,gH(P.x+f.x/fl*80,P.z+f.z/fl*80));return new T.Vector3(f.x/fl,clamp((Math.max(A4.holdAlt,ga+45)-P.y)*.02,-.3,.3),f.z/fl).normalize()}
   if(A4.order==='target'&&(A4.mt==='defend'||A4.mt==='escort')){const live=A4.targets.filter(q=>!q.dead&&((q.type==='gotha'&&!(q.wait>A4.time))||q.type==='fighter')),pr=A4.mt==='defend'?live.filter(q=>q.type==='gotha'):[],L=pr.length?pr:live;
     const t=L.sort((a,b)=>Math.hypot(a.x-P.x,a.z-P.z)-Math.hypot(b.x-P.x,b.z-P.z))[0];if(t){c={x:t.x,z:t.z};R=Math.hypot(t.x-P.x,t.z-P.z)>400?40:85;alt=Math.max(gH(t.x,t.z)+45,t.y+4)}}
@@ -3505,10 +3505,11 @@ function bindAirInput(cv){
     else{if(e.button===2)dropBomb();else SKY.firing=true;SKY.mouse={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};if(!document.pointerLockElement&&!SKY.noLock){try{const q=cv.requestPointerLock();if(q&&q.catch)q.catch(()=>{SKY.noLock=1})}catch(_){SKY.noLock=1}}}
     try{cv.setPointerCapture(e.pointerId)}catch(_){}e.preventDefault()});
   cv.addEventListener('pointermove',e=>{if(mode!==4)return;const r=cv.getBoundingClientRect();
-    if(e.pointerType!=='touch'){SKY.mouse={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};if(document.pointerLockElement===cv&&SKY.seat==='gunner'&&SKY.gaim){SKY.gaim.yaw-=e.movementX*.0022;SKY.gaim.pitch=clamp(SKY.gaim.pitch-e.movementY*.0022,-1.1,1.3)}else if(document.pointerLockElement===cv&&SKY.aim){SKY.aim.yaw-=e.movementX*.0013;SKY.aim.pitch=clamp(SKY.aim.pitch-e.movementY*.0013,-1,1)}return}
+    if(e.pointerType!=='touch'){SKY.mouse={x:(e.clientX-r.left)/r.width,y:(e.clientY-r.top)/r.height};if(document.pointerLockElement===cv&&SKY.seat==='gunner'&&SKY.gaim){SKY.gaim.yaw-=e.movementX*.0022;SKY.gaim.pitch=clamp(SKY.gaim.pitch-e.movementY*.0022,-1.1,1.3)}else if(document.pointerLockElement===cv&&SKY.aim){const ms=SKY.msens||1;SKY.aim.yaw-=e.movementX*.0016*ms;SKY.aim.pitch=clamp(SKY.aim.pitch-e.movementY*.0014*ms,-1,1)}return}
     if(e.pointerId!==st.id)return;const s=r.height*.16,dx=clamp((e.clientX-st.x0)/s,-1,1),dy=clamp((e.clientY-st.y0)/s,-1,1);SKY.input.x=dx;SKY.input.y=SKY.inv?dy:-dy;if(SKY.stick){SKY.stick.dx=dx;SKY.stick.dy=dy}});
   const up=e=>{if(e.pointerId===st.id){st.id=null;SKY.input.x=0;SKY.input.y=0;SKY.stick=null}if(e.pointerType!=='touch'&&e.button!==2)SKY.firing=false};
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+  document.addEventListener('pointerlockchange',()=>{if(mode===4&&!document.pointerLockElement&&SKY.mouse){SKY.mouse={x:.5,y:.5}}});
   cv.addEventListener('wheel',e=>{if(mode!==4)return;SKY.p.th=clamp(SKY.p.th-Math.sign(e.deltaY)*.08,0,1);e.preventDefault()},{passive:false});
   addEventListener('keydown',e=>{if(mode!==4)return;SKY.keys[e.code]=true;if(/^(Key[WASD]|Arrow)/.test(e.code))SKY.kbT=1.5;
     if(e.code==='Space'){SKY.firing=true;e.preventDefault()}if(e.code==='KeyB'||e.code==='KeyE')dropBomb();if(e.code==='KeyV'){if(SKY.seat==='gunner')SKY.gview=1-SKY.gview;else SKY.view=1-SKY.view}if(e.code==='KeyC'&&SKY.spec&&SKY.spec.gunner)setSeat(SKY.seat==='gunner'?'pilot':'gunner');if(SKY.seat==='gunner'&&/^Digit[1-4]$/.test(e.code)){SKY.order=['circle','target','straight','home'][+e.code[5]-1];SKY.otgt=null;updOrders();toast('Pilot: '+ORD[SKY.order],'')}if(e.code==='KeyL')startLanding();
@@ -3532,7 +3533,7 @@ function steerTo(D){const p=SKY.p,inv=p.q.clone().invert(),d=D.clone().normalize
   const off=Math.atan2(-d.x,d.z),want=clamp(off*2.2,-1.25,1.25);let ir=clamp((want-bank)*2.4,-1,1);
   let ip=clamp(d.y*7+Math.abs(Math.sin(bank))*Math.min(1,Math.abs(off)*3)*.9,-1,1);if(d.z<0)ip=1;return{ip,ir}}
 function aimVec(){const a=SKY.aim;return new THREE.Vector3(Math.sin(a.yaw)*Math.cos(a.pitch),Math.sin(a.pitch),Math.cos(a.yaw)*Math.cos(a.pitch))}
-function startLanding(){const T=THREE;const A4=SKY,p=A4.p;if(A4.running&&A4.auto&&A4.auto.ph==='service'){const ob=A4.auto;A4.auto={ph:'takeoff',t:0,base:ob.base,dir:ob.dir};toast('Taking off','');return}if(!A4.running||A4.auto||p.dead||A4.end)return;const nb=nearBase(p.pos),d=nb.d,B=nb.b;
+function startLanding(){const T=THREE;const A4=SKY,p=A4.p;if(A4.running&&A4.auto&&A4.auto.ph==='service'){const ob=A4.auto;A4.auto={ph:'takeoff',t:0,base:ob.base,dir:ob.dir};toast('Taking off','');return}if(!A4.running||A4.auto||p.dead||(A4.end&&!A4.free))return;const nb=nearBase(p.pos),d=nb.d,B=nb.b;
   if(d>520){toast('Too far from an airfield','Fly to a blue square on the radar');return}
   let dir=B.dir.clone();{const f=fwdOf(p.q);if(!B.home&&f.x*dir.x+f.z*dir.z<0)dir.negate()}
   A4.auto={ph:'land',t:0,p0:p.pos.clone(),f0:fwdOf(p.q),dur:clamp(d/22,4,20),dir,base:B,sp0:22};toast('Landing',B.home?'The ground crew will rearm and repair you':'Emergency strip: patch-up repairs and fuel, no bombs');A4.firing=false}
@@ -3585,13 +3586,13 @@ function addDamageFx(){const A4=SKY,p=A4.p,T=THREE,g=A4.pg;if(!g)return;A4.holes
   const x=(Math.random()-.5)*w.span*.92,ch=w.chord,m=new T.Mesh(air3.geo.circ,new T.MeshBasicMaterial({color:Math.random()<.5?'#1b1612':'#3a2a1e',polygonOffset:true,polygonOffsetFactor:-3}));m.scale.setScalar(.12+Math.random()*.2);m.rotation.x=-Math.PI/2;m.position.set(x,w.y+w.dih*Math.abs(x)+ch*.095,w._z-ch*(.15+Math.random()*.7));g.add(m)}}
   if(!A4.rollBias)A4.rollBias=(Math.random()<.5?-1:1)*(.15+Math.random()*.15);
   A4.flaps=A4.flaps||[];if(p.hp<p.max*.5&&A4.flaps.length<3&&Math.random()<.35){const w=A4.spec.wings[0];if(w._z!=null){const f=new T.Mesh(new T.PlaneGeometry(.9,.6),new T.MeshLambertMaterial({color:A4.spec.under,side:T.DoubleSide}));f.geometry.translate(0,0,-.3);const x=(Math.random()-.5)*w.span*.8;f.position.set(x,w.y,w._z-w.chord);f.userData.ph=Math.random()*6;g.add(f);A4.flaps.push(f);toast('Wing fabric torn','The plane pulls to one side')}}}
-function enemyHit(d){const A4=SKY,p=A4.p;if(p.dead||A4.auto||(A4.end&&A4.end.win))return;p.hp-=d;if(Math.random()<.55)addDamageFx();A4.hurt=Math.min(1,A4.hurt+d/20);if(p.hp<=0){p.hp=0;crash('Shot down!')}updHud4()}
+function enemyHit(d){const A4=SKY,p=A4.p;if(p.dead||A4.auto||(A4.end&&A4.end.win&&!A4.free))return;p.hp-=d;if(Math.random()<.55)addDamageFx();A4.hurt=Math.min(1,A4.hurt+d/20);if(p.hp<=0){p.hp=0;crash('Shot down!')}updHud4()}
 function crash(msg){const A4=SKY,p=A4.p;if(p.dead)return;p.dead=true;p.vy=Math.min(-4,p.v.y);toast(msg,'');boom(.25,.9)}
 // ----- simulation -----
 function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
   if(A4.auto)runAuto(dt);
   else if(p.dead){p.v.y-=22*dt;p.pos.addScaledVector(p.v,dt);p.q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),dt*2.5));if(Math.random()<.5)airFx('smoke',p.pos.x,p.pos.y,p.pos.z,2.5,'#333');
-    const g=Math.max(0,gH(p.pos.x,p.pos.z));if(p.pos.y<=g+1&&!A4.end){blast3(p.pos.x,g,p.pos.z,14);boom(.3,1.1);A4.crashed=true;A4.end={win:false,shot:true};A4.endT=2.2;p.v.set(0,0,0)}}
+    const g=Math.max(0,gH(p.pos.x,p.pos.z));if(p.pos.y<=g+1&&!A4.crashed&&(!A4.end||A4.free)){blast3(p.pos.x,g,p.pos.z,14);boom(.3,1.1);A4.crashed=true;if(!A4.end){A4.end={win:false,shot:true};A4.endT=2.2}p.v.set(0,0,0)}if(A4.crashed)p.pos.y=Math.max(p.pos.y,g)}
   else{
     // inputs → pitch (ip) and roll (ir)
     let ip=0,ir=0;const k=A4.keys;A4.kbT-=dt;if(A4.kbT>0||A4.stick||isTouch||!A4.mouse||A4.seat==='gunner')A4.aim=null;
@@ -3600,8 +3601,10 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
     else if(A4.kbT>0||A4.stick){const sx=A4.stick?A4.input.x:(k.KeyD||k.ArrowRight?1:0)-(k.KeyA||k.ArrowLeft?1:0),sy=A4.stick?A4.input.y:((k.KeyW||k.ArrowUp?1:0)-(k.KeyS||k.ArrowDown?1:0))*(A4.inv?-1:1);
       ir=clamp((sx*1.05-bankOf(p.q))*2,-1,1);ip=sy+Math.abs(sx)*.22;if(Math.abs(sy)<.08)ip+=-fwdOf(p.q).y*2.6}
     else if(A4.mouse&&!isTouch){const f0=fwdOf(p.q);if(!A4.aim)A4.aim={yaw:Math.atan2(f0.x,f0.z),pitch:Math.asin(clamp(f0.y,-1,1))};
-      if(document.pointerLockElement!==air3.cv){const mx=A4.mouse.x-.5,my=A4.mouse.y-.5,dz=v=>Math.abs(v)<.03?0:v-Math.sign(v)*.03;A4.aim.yaw-=dz(mx)*1.15*dt;A4.aim.pitch=clamp(A4.aim.pitch-dz(my)*.9*dt,-1,1)}
-      ({ip,ir}=steerTo(aimVec()))}
+      if(document.pointerLockElement!==air3.cv){const mx=A4.mouse.x-.5,my=A4.mouse.y-.5,dz=v=>Math.abs(v)<.03?0:v-Math.sign(v)*.03;A4.aim.yaw-=dz(mx)*1.35*dt;A4.aim.pitch=clamp(A4.aim.pitch-dz(my)*1.05*dt,-1,1)}
+      {const fy=Math.atan2(f0.x,f0.z),fp=Math.asin(clamp(f0.y,-1,1));let dy=((A4.aim.yaw-fy)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;const CY=.75,CP=.45;if(Math.abs(dy)>CY)A4.aim.yaw=fy+Math.sign(dy)*(CY+(Math.abs(dy)-CY)*Math.max(0,1-dt*4));
+       A4.aim.pitch=clamp(A4.aim.pitch,Math.max(-.75,fp-CP),Math.min(.6,fp+CP));const st=A4.spec.stall;if(p.s<st+6)A4.aim.pitch=Math.min(A4.aim.pitch,p.s<st+2?-.08:.06);const ga=Math.max(0,gH(p.pos.x,p.pos.z));if(p.pos.y+Math.min(0,p.v.y)*2.2-ga<9)A4.aim.pitch=Math.max(A4.aim.pitch,.1)}
+      ({ip,ir}=steerTo(aimVec()));{const st=A4.spec.stall,mg=p.s-st;if(mg<6){const b=bankOf(p.q),lim=.25+Math.max(0,mg)*.08;if(Math.abs(b)>lim)ir=clamp(-(b-Math.sign(b)*lim)*2.5,-1,1);ip=Math.min(ip,mg<3?-.25:.15)}}}
     else{ir=clamp(-bankOf(p.q)*1.2,-1,1);ip=-fwdOf(p.q).y*2.6}
     if(k.KeyR)p.th=clamp(p.th+dt*.6,0,1);if(k.KeyF)p.th=clamp(p.th-dt*.6,0,1);
     // keep away from the edge of the world and the ground
@@ -3673,9 +3676,9 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
     else if(t.type==='zep'){t.ang+=dt*.035;t.x=Math.cos(t.ang)*t.rad;t.z=Math.sin(t.ang)*t.rad;t.g.position.set(t.x,t.y,t.z);t.g.rotation.y=-t.ang;
       for(const g of t.guns){if(g.dead)continue;const w=g.off.clone().applyQuaternion(t.g.quaternion).add(t.g.position);g.x=w.x;g.y=w.y;g.z=w.z;g.g.position.copy(w);g.g.lookAt(P);g.cd-=dt;if(g.cd<=0&&canShoot&&g.g.position.distanceTo(P)<230){g.cd=.22;emShoot(g,.9+A4.tier*.2,1.4,'#ff6a4a')}}}
     else if(t.type==='fighter')updFighter(t,dt)}
-  if(A4.wing&&!A4.end)updWing(dt);
+  if(A4.wing&&(!A4.end||A4.free))updWing(dt);
   // fighters arrive
-  A4.fighterT-=dt;if(A4.fighterT<=0&&!A4.end){A4.fighterT=rnd(30,45)/(1+A4.tier*.4);const live=A4.targets.filter(t=>t.type==='fighter'&&!t.dead).length;
+  A4.fighterT-=dt;if(A4.fighterT<=0&&(!A4.end||A4.free)){A4.fighterT=rnd(30,45)/(1+A4.tier*.4);const live=A4.targets.filter(t=>t.type==='fighter'&&!t.dead).length;
     const pk=A4.targets.find(t=>t.type==='parked'&&!t.dead);if(A4.mt==='escort')A4.fighterT=rnd(13,19)/(1+A4.tier*.3);else if(!pk&&ISL.efield)A4.fighterT*=2.5;
     if(live<1+A4.tier+(A4.mt==='escort'?2:0)){const g=makePlane(pk?pk.fe:FOES[Math.floor(Math.random()*FOES.length)]);A4.scene.add(g);let pos,dir;
       if(pk){pk.dead=true;A4.scene.remove(pk.g);const E=ISL.efield;pos=new T.Vector3(pk.x,pk.y+1,pk.z);dir=new T.Vector3(E.cx,.28,E.cz).normalize();toast('Enemy fighter taking off!','Bomb their airfield (red square) to stop them')}
@@ -3691,7 +3694,8 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
   for(const f of A4.fx){f.t+=dt;const k2=f.t/f.life;f.m.position.y+=f.vy*dt;f.m.scale.setScalar(f.s*f.m.userData.k*(.3+k2*(f.kind==='boom'?1.2:f.kind==='col'?2.2:1)));f.m.material.rotation+=dt*.3;if(f.kind==='col'){f.m.position.x+=dt*2.5}f.m.material.opacity=f.m.userData.op*(1-k2*k2);if(k2>=1)f.done=true}
   A4.fx=A4.fx.filter(f=>{if(!f.done)return true;A4.scene.remove(f.m);f.m.material.dispose();return false});
   for(const q of A4.popups)q.life-=dt;A4.popups=A4.popups.filter(q=>q.life>0);
-  if(A4.end){A4.endT-=dt;if(A4.endT<=0&&A4.running)airEnd()}
+  if(A4.free){if(A4.p.dead||A4.crashed){A4.freeT+=dt;if(A4.freeT>2.6&&A4.running){A4.running=false;const w=A4.end&&A4.end.win;leaveAir();startAir({lvl:w?A4.lvl+1:A4.lvl})}}}
+  else if(A4.end){A4.endT-=dt;if(A4.endT<=0&&A4.running)airEnd()}
   A4.shake=Math.max(0,A4.shake-dt*1.5);A4.hurt=Math.max(0,A4.hurt-dt*2);A4.flash=Math.max(0,A4.flash-dt*2);
 }
 function updMission(dt){const A4=SKY,p=A4.p,T=THREE,P=p.pos;
@@ -3776,7 +3780,7 @@ function drawAir(){if(SKY.hangar){drawHangar();return}const A4=SKY,p=A4.p,T=THRE
   const warn=p.over&&!A4.warn?'GUNS OVERHEATED':A4.warn;if(warn&&!p.dead&&!A4.auto){c2.font=`900 ${Math.round(h*.045)}px Rubik,system-ui`;c2.fillStyle=Math.sin(now/120)>0?'#ff4d5e':'#fff';c2.fillText(warn,w/2,h*.36)}
   if(A4.stick){const sx=A4.stick.x*w,sy=A4.stick.y*h,R2=h*.16;c2.strokeStyle='rgba(255,255,255,.45)';c2.lineWidth=2;c2.beginPath();c2.arc(sx,sy,R2,0,7);c2.stroke();c2.fillStyle='rgba(255,255,255,.35)';c2.beginPath();c2.arc(sx+A4.stick.dx*R2,sy+A4.stick.dy*R2,R2*.38,0,7);c2.fill()}
   drawRadar();
-  const svc=A4.auto&&A4.auto.ph==='service',nearHome=svc||(!A4.auto&&!p.dead&&!A4.end&&nearBase(p.pos).d<520);if($('aLand').hidden===nearHome)$('aLand').hidden=!nearHome;
+  const svc=A4.auto&&A4.auto.ph==='service',nearHome=svc||(!A4.auto&&!p.dead&&(!A4.end||A4.free)&&nearBase(p.pos).d<520);if($('aLand').hidden===nearHome)$('aLand').hidden=!nearHome;
   const lt=svc?(A4.auto.done?'Take off':'Take off now'):'Land & rearm';if(A4.seat==='gunner'&&!svc&&!$('aLand').hidden)$('aLand').hidden=true;if($('aLand').textContent!==lt)$('aLand').textContent=lt;if($('aSvc').hidden===svc)$('aSvc').hidden=!svc;
   if(svc){const set=(id,v)=>{$(id).firstElementChild.style.width=Math.round(clamp(v,0,1)*100)+'%'};set('svHp',p.hp/p.max);set('svFuel',p.fuel);set('svAmmo',p.ammo/p.ammoMax);set('svBomb',p.bombs/Math.max(1,p.bombsMax))}
 }
@@ -3817,7 +3821,7 @@ function updHud4(){const A4=SKY,p=A4.p;if(!p)return;
   {const f=fwdOf(p.q),hd=Math.round((Math.atan2(-f.x,f.z)*180/Math.PI+360)%360);$('aThr').textContent=`THROTTLE ${Math.round(p.th*100)}%`;$('aHdg').textContent=`HDG ${String(hd).padStart(3,'0')}°`;$('aThrB').firstElementChild.style.width=Math.round(p.th*100)+'%'}
   const cnt={};for(const t of A4.targets)if(t.prim){const c=cnt[t.type]||(cnt[t.type]={n:0,d:0});c.n++;if(t.dead)c.d++}
   let html=Object.entries(cnt).map(([k,c])=>`<li class="${c.d>=c.n?'done':''}">${AIRT[k].name} ${c.d}/${c.n}</li>`).join('');if(A4.esc)html=`<li class="${A4.esc.dead?'':'done'}" style="text-decoration:none">Bomber ${A4.esc.dead?'LOST':Math.max(0,Math.round(A4.esc.hp/A4.esc.max*100))+'%'}</li>`+html;if(A4.mt==='defend')html=`<li style="text-decoration:none" class="done">Airfield ${Math.max(0,Math.round(A4.baseHp))}%</li>`+html;if(A4._oh!==html){A4._oh=html;$('aObjList').innerHTML=html}}
-function airEnd(){const A4=SKY;A4.running=false;A4.firing=false;const win=A4.end.win,acc=A4.shots?A4.hits/A4.shots:0;{const sv=airSave();A4.earnPts=Math.round(A4.score*(A4.camp?2:1)+(win?100+A4.lvl*20:0));sv.pts=(sv.pts||0)+A4.earnPts;
+function airEnd(){const A4=SKY;A4.running=false;A4.firing=false;if(document.pointerLockElement){try{document.exitPointerLock()}catch(_){}}const win=A4.end.win,acc=A4.shots?A4.hits/A4.shots:0;{const sv=airSave();A4.earnPts=Math.round(A4.score*(A4.camp?2:1)+(win?100+A4.lvl*20:0));sv.pts=(sv.pts||0)+A4.earnPts;
     const r=pilotRec();r.air+=A4.airKills||0;r.wins+=win?1:0;r.strip+=A4.usedStrip?1:0;r.zep+=A4.zepKill?1:0;r.ground+=A4.targets.filter(t=>t.dead&&!['fighter','gotha','zep','zgun','photo'].includes(t.type)).length;r.escort+=win&&A4.mt==='escort'?1:0;
     const rk0=pilotRank(sv.rec?Object.assign(pilotRec(),sv.rec):r);A4.newMedals=MEDALS.filter(m=>!r.medals.includes(m[0])&&m[3](r));for(const m of A4.newMedals)r.medals.push(m[0]);A4.newRank=pilotRank(r)!==pilotRank(Object.assign({},r,{air:r.air-(A4.airKills||0),wins:r.wins-(win?1:0)}))?pilotRank(r):null;sv.rec=r;airStore(sv)}
   const prim=A4.primDown/Math.max(1,A4.primTotal),others=A4.targets.filter(t=>!t.prim&&t.type!=='fighter'&&t.type!=='zgun'),oK=others.filter(t=>t.dead).length/Math.max(1,others.length);
@@ -3827,11 +3831,11 @@ function airEnd(){const A4=SKY;A4.running=false;A4.firing=false;const win=A4.end
     C.money+=sub;C.earned+=sub;C.soft=C.soft||{};C.soft[A4.camp.id]=soft;saveCamp();rows.push(['Treasury',C.money]);
     title=win?'Air raid complete':A4.end.shot?'Shot down':'Raid over';
     html=`${A4.primDown} of ${A4.primTotal} key targets · ${A4.kills} kills<br><b>Defenders of ${A4.camp.reg.name} weakened by ${Math.round(soft*100)}%</b>${A4.end.shot?'<br>The pilot bailed out and made it home.':''}`;
-    $('aeNext').textContent='Start the ground attack';$('aeRetry').hidden=true;$('aeMenu').hidden=true}
+    $('aeNext').textContent='Start the ground attack';$('aeRetry').hidden=true;$('aeMenu').hidden=true;$('aeFree').hidden=true}
   else{const sv=airSave();if(win&&A4.lvl>sv.best){sv.best=A4.lvl;airStore(sv)}
     title=win?`Mission ${A4.lvl} complete`:A4.end.shot?'Shot down':'Mission over';
     html=`${A4.primDown} of ${A4.primTotal} key targets · ${A4.kills} kills · accuracy ${Math.round(acc*100)}%<br>Score <b>${A4.score}</b>`;
-    $('aeNext').textContent=win?'Next mission':'Try again';$('aeRetry').hidden=!win;$('aeRetry').textContent='Replay';$('aeMenu').hidden=false}
+    $('aeNext').textContent=win?'Next mission':'Try again';$('aeRetry').hidden=!win;$('aeRetry').textContent='Replay';$('aeMenu').hidden=false;$('aeFree').hidden=!!(A4.p.dead||A4.crashed)}
   if(A4.end.esc)title='Bomber lost';if(A4.end.base)title='Airfield destroyed';$('aeTitle').textContent=title;$('aeInfo').innerHTML=html+`<br>Hangar upgrade points <b>+${A4.earnPts}</b>`+(A4.airKills?` · air victories <b>${A4.airKills}</b>`:'')+(A4.newRank?`<br><b style="color:var(--gold)">Promoted to ${A4.newRank}</b>`:'')+(A4.newMedals.length?`<div class="medals">${A4.newMedals.map(m=>`<span class="medal"><i></i>${m[1]}<small>${m[2]}</small></span>`).join('')}</div>`:'');
   $('aePay').innerHTML=rows.map(([t,v])=>t==='Treasury'?`<div class="payTot"><span>${t}</span><b>${fmtCr(v)}</b></div>`:`<div class="payRow"><span>${t}</span><b>${v<0?'−'+fmtCr(-v):'+'+fmtCr(v)}</b></div>`).join('');
   $('airEnd').hidden=false;$('aLand').hidden=true;beep(win?660:220,.25,'triangle',.05)}
@@ -3847,6 +3851,7 @@ $('hgFly').addEventListener('click',()=>{const A4=SKY,cfg=Object.assign({},A4.cf
 $('hgBack').addEventListener('click',()=>{const cfg=SKY.cfg;leaveAir();if(cfg&&cfg.camp){enterMap();setPhase('plan')}else goMenu()});
 $('aeRetry').addEventListener('click',()=>{$('airEnd').hidden=true;startAir({lvl:SKY.lvl})});
 $('aeMenu').addEventListener('click',()=>{leaveAir();goMenu()});
+$('aeFree').addEventListener('click',()=>{const A4=SKY;if(!A4.end||A4.p.dead)return;$('airEnd').hidden=true;A4.free=1;A4.freeT=0;A4.running=true;A4.paused=false;A4.firing=false;if(A4.fighterT>60)A4.fighterT=40;toast('Free flight','The result is already saved · crash = back to the hangar');beep(520,.1,'triangle',.04)});
 $('airLoadBack').addEventListener('click',()=>{$('airLoad').hidden=true;$('airLoadBack').hidden=true;if(C.owner&&C.phase==='battle'&&!C.battle){enterMap();setPhase('plan')}else goMenu()});
 $('ch4Btn').addEventListener('click',()=>{try{initAudio()}catch(e){}const sv=airSave();startAir({lvl:(sv.best||0)+1})});
 $('ch4Reset').addEventListener('click',()=>{try{initAudio()}catch(e){}startAir({lvl:1})});
@@ -3859,7 +3864,7 @@ function loop(t){
   {const ex=mode!==0&&$('startMenu').hidden;if(ex!==exitShown){exitShown=ex;$('exitBtn').hidden=!ex}}
   if(mode===2){if(A.running&&!A.paused)update2(dt);draw2()}
   else if(mode===3){if(C.running&&!C.paused)update3(dt);draw3()}
-  else if(mode===4){if(SKY.running&&!SKY.paused)updAir(dt);if(SKY.scene&&air3)drawAir();hud4T-=dt;if(hud4T<=0){hud4T=.1;updHud4()}}
+  else if(mode===4){if(document.pointerLockElement&&(!SKY.running||SKY.paused||SKY.hangar)){try{document.exitPointerLock()}catch(_){}}if(SKY.running&&!SKY.paused)updAir(dt);if(SKY.scene&&air3)drawAir();hud4T-=dt;if(hud4T<=0){hud4T=.1;updHud4()}}
   else{if(live())update(dt);draw()}
   }catch(e){showErr(e)}
 }
