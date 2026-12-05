@@ -90,7 +90,7 @@ button.ghost{font:700 clamp(12px,1.6vw,15px) var(--ui);letter-spacing:.06em;back
 #obj4 li::before{content:"";flex:none;width:.85em;height:.85em;border-radius:50%;border:2px solid var(--gold)}#obj4 li.done{color:var(--muted);text-decoration:line-through}#obj4 li.done::before{background:var(--green);border-color:var(--green)}
 #aFuel>i{background:linear-gradient(90deg,#ffc93c,#ff9a3c)}#aFuel.hot>i{background:#ff4d5e}#aHeat{height:.3em;opacity:.8}
 #hangar{background:none;justify-content:flex-end;align-items:center;padding:2% calc(1.5% + 3.4em) 2% 1.5%}.hgPanel .hgL,.hgPanel .hgR{display:flex;flex-direction:column;gap:.5em;min-width:0}.ptsBox .wal{color:var(--muted);font-size:.8em}.hgPanel .btns{position:sticky;bottom:-1px;background:linear-gradient(180deg,rgba(12,20,40,0),rgba(12,20,40,.95) 30%);padding-top:.6em}
-@media (max-height:460px){#hgDesc{display:none}.hgPanel{gap:.35em}#hgStats{gap:.2em}.hgPanel h2{display:none}.hgPanel .hgL,.hgPanel .hgR{gap:.3em}}@media (max-width:620px){.hgPanel{grid-template-columns:1fr;width:min(420px,60%)}}.hgPanel .hgR .btns{margin-top:.3em}.hgPanel .btns .go{font-size:clamp(15px,1.9vw,21px);padding:.6em 1em;flex:1 1 auto;min-width:0;line-height:1.15}.hgPanel .btns .ghost{padding:.5em 1em}#hgStats .svu .bar{min-width:2.5em}@media (max-height:460px){.ptsBox .wal,#hgSpend{display:none}.hgList button{padding:.35em .55em}.hgPanel{padding:10px 12px}.hgPanel .btns .go{font-size:15px;padding:.45em .8em}#hgStats .svu{grid-template-columns:4.6em 1fr auto auto;font-size:.78em}#hgPilot{display:none}}.hgPanel{display:grid!important;grid-template-columns:1fr 1fr;column-gap:1.1em;align-items:start;max-height:100%;width:min(820px,62%);background:linear-gradient(160deg,rgba(28,44,82,.9),rgba(12,20,40,.92));border:1px solid var(--glass-line);border-radius:20px;padding:clamp(12px,2vw,22px);overflow:auto;display:flex;flex-direction:column;gap:.55em;text-align:left}
+@media (max-height:460px){#hgDesc{display:none}.hgPanel{gap:.35em}#hgStats{gap:.2em}.hgPanel h2{display:none}.hgPanel .hgL,.hgPanel .hgR{gap:.3em}}@media (max-width:620px){.hgPanel{grid-template-columns:1fr;width:min(420px,60%)}}.hgPanel .hgR .btns{margin-top:.3em}button.hkb{position:relative}.hk{position:absolute;top:-.6em;right:-.4em;font:800 10px/1.25 Rubik,system-ui;background:#f4f1e8;color:#14161c;border-radius:4px;padding:1px 4px;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.4);letter-spacing:0;text-transform:none;z-index:2}@media (hover:none) and (pointer:coarse){.hk{display:none}}.mpick{display:flex;align-items:center;gap:.5em;margin-top:.2em}.mpick span{flex:1;text-align:center;font-weight:800;font-size:.95em}.mpick button{padding:.25em .8em;font-size:1.1em;line-height:1}.mpick button:disabled{opacity:.3}#hgTip{margin:0;font-size:.82em;line-height:1.3;color:#ffe9a8}.hgPanel .btns .go{font-size:clamp(15px,1.9vw,21px);padding:.6em 1em;flex:1 1 auto;min-width:0;line-height:1.15}.hgPanel .btns .ghost{padding:.5em 1em}#hgStats .svu .bar{min-width:2.5em}@media (max-height:460px){#hgTip{font-size:.7em}.ptsBox .wal,#hgSpend{display:none}.hgList button{padding:.35em .55em}.hgPanel{padding:10px 12px}.hgPanel .btns .go{font-size:15px;padding:.45em .8em}#hgStats .svu{grid-template-columns:4.6em 1fr auto auto;font-size:.78em}#hgPilot{display:none}}.hgPanel{display:grid!important;grid-template-columns:1fr 1fr;column-gap:1.1em;align-items:start;max-height:100%;width:min(780px,58%);background:linear-gradient(160deg,rgba(28,44,82,.9),rgba(12,20,40,.92));border:1px solid var(--glass-line);border-radius:20px;padding:clamp(12px,2vw,22px);overflow:auto;display:flex;flex-direction:column;gap:.55em;text-align:left}
 .hgPanel h2{margin:0;font:400 clamp(22px,3vw,32px) var(--display);color:#fff}.hgPanel h3{margin:.2em 0 0;color:#fff;font-size:clamp(16px,2vw,21px)}.hgPanel p{margin:0;font-size:clamp(12px,1.4vw,14px)}
 .hgList{display:grid;grid-template-columns:1fr 1fr;gap:.4em}.hgList button{display:flex;flex-direction:column;align-items:flex-start;gap:.1em;padding:.55em .7em;border-radius:12px;border:1px solid var(--glass-line);background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;font:600 clamp(11px,1.3vw,14px) var(--ui);text-align:left}.hgList button span{color:var(--muted);font-size:.85em;font-weight:500}.hgList button.on{background:var(--gold);color:#1a1300;border-color:transparent}.hgList button.on span{color:#3a2a00}
 #hgStats{display:flex;flex-direction:column;gap:.35em}.ptsBox{display:flex;align-items:baseline;gap:.5em;flex-wrap:wrap;background:rgba(255,201,60,.1);border:1px solid rgba(255,201,60,.35);border-radius:12px;padding:.45em .7em;font-size:clamp(11px,1.3vw,14px)}.ptsBox b{font-size:1.5em;color:var(--gold)}.ptsBox .spend{flex-basis:100%;color:var(--muted);font-size:.9em}.ptsBox .spend.ok{color:#bff5d6}.ptsBox .spend.no{color:#ffb3bb}
@@ -247,7 +247,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
   </div>
   <div class="menu" id="hangar" hidden><div class="hgPanel"><div class="hgL">
     <h2>Hangar</h2><div class="hgList" id="hgList"></div>
-    <h3 id="hgName"></h3><p class="hint" id="hgMeta"></p><p id="hgDesc"></p><p class="hint" id="hgPilot"></p></div><div class="hgR"><div class="ptsBox"><span>Treasury</span><b id="hgPts" class="num">0</b><span class="wal">shared with the whole game</span><span id="hgSpend" class="spend">Hover an upgrade to see the cost</span></div><div id="hgStats"></div>
+    <h3 id="hgName"></h3><p class="hint" id="hgMeta"></p><p id="hgDesc"></p><p class="hint" id="hgPilot"></p></div><div class="hgR"><div class="ptsBox"><span>Treasury</span><b id="hgPts" class="num">0</b><span class="wal">shared with the whole game</span><span id="hgSpend" class="spend">Hover an upgrade to see the cost</span></div><div id="hgStats"></div><div class="mpick" id="hgMis"><button type="button" class="ghost" id="hgMPrev" aria-label="Previous mission">‹</button><span id="hgMName"></span><button type="button" class="ghost" id="hgMNext" aria-label="Next mission">›</button></div><p class="hint" id="hgTip"></p>
     <div class="btns"><button class="go" id="hgFly" type="button">Fly</button><button class="ghost" id="hgBack" type="button">Back</button></div></div></div></div>
   <div class="menu" id="airLoad" hidden><div class="card"><h1>Sky Raiders</h1><p id="airLoadTxt">Loading…</p><div class="btns"><button class="ghost" id="airLoadBack" type="button" hidden>Back</button></div></div></div>
   <div class="menu" id="airEnd" hidden><div class="card"><h1 id="aeTitle"></h1><p id="aeInfo"></p><div id="aePay" class="payBox"></div>
@@ -300,14 +300,14 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
         </div>
       <div class="chap c4">
           <svg viewBox="0 0 24 24" fill="#ffc93c"><rect x="2" y="7" width="20" height="2.2" rx="1"/><rect x="3" y="12.5" width="18" height="2" rx="1"/><rect x="10" y="4" width="4" height="15" rx="2"/><rect x="8" y="18" width="8" height="2" rx="1"/><circle cx="12" cy="3" r="1.6" fill="#fff"/></svg>
-          <span class="tag">Chapter 4 · 3D · Training · v42</span><h2>Sky Raiders</h2>
+          <span class="tag">Chapter 4 · 3D · Training · v44</span><h2>Sky Raiders</h2>
           <p>Fly a First World War biplane anywhere over an enemy island in 3D. Strafe trenches, bomb the guns, dogfight, and bring down the zeppelin.</p>
           <span class="stars" id="ch4Info"></span>
           <div class="row2"><button class="go" id="ch4Btn" type="button">Fly</button><button class="ghost" id="ch4Reset" type="button" hidden>Mission 1</button></div>
         </div>
       </div>
       <details><summary>Chapter 1 stage list</summary><div class="ladder" id="ladder"></div></details>
-      <p class="keys">Chapter 1: <kbd>Space</kbd> fire · <kbd>R</kbd> reload · <kbd>Q</kbd> cannon · <kbd>W</kbd> missiles · <kbd>E</kbd> air strike<br>Chapter 2: <kbd>WASD</kbd> drive · mouse aim, hold to fire · <kbd>Q</kbd> cannon · <kbd>E</kbd> missiles · <kbd>F</kbd> squad post · <kbd>P</kbd> pause<br>Chapter 3: tap a glowing region to attack · drag to move the map · mouse wheel to zoom<br>Chapter 4: mouse steers · left click guns · right click bomb · wheel throttle · <kbd>V</kbd> view · <kbd>L</kbd> land</p>
+      <p class="keys">Chapter 1: <kbd>Space</kbd> fire · <kbd>R</kbd> reload · <kbd>Q</kbd> cannon · <kbd>W</kbd> missiles · <kbd>E</kbd> air strike<br>Chapter 2: <kbd>WASD</kbd> drive · mouse aim, hold to fire · <kbd>Q</kbd> cannon · <kbd>E</kbd> missiles · <kbd>F</kbd> squad post · <kbd>P</kbd> pause<br>Chapter 3: tap a glowing region to attack · drag to move the map · mouse wheel to zoom<br>Chapter 4: mouse steers · left click guns · right click bomb · wheel or <kbd>R</kbd>/<kbd>F</kbd> throttle · <kbd>V</kbd> view · <kbd>C</kbd> pilot/gunner · <kbd>1</kbd>–<kbd>4</kbd> pilot orders · <kbd>L</kbd> land · <kbd>Z</kbd> radar range · <kbd>T</kbd> pitch mode · <kbd>G</kbd> graphics · <kbd>P</kbd> pause · menus: <kbd>Enter</kbd> / <kbd>Esc</kbd>; hangar: <kbd>←</kbd><kbd>→</kbd> plane, <kbd>↑</kbd><kbd>↓</kbd> mission, <kbd>Q</kbd>–<kbd>D</kbd> upgrades</p>
     </div>
   </div>
   <div class="menu" id="overMenu" hidden>
@@ -1102,6 +1102,22 @@ addEventListener('keyup',e=>{if(mode===1&&e.code==='Space')S.firing=false});
 const tap=(id,fn)=>$(id).addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();if(live())fn()});
 tap('reloadBtn',startReload);tap('canBtn',fireCannon);tap('misBtn',fireMissiles);tap('airBtn',airStrike);
 
+const HK4=[['#aThrUp','R'],['#aThrDn','F'],['#aView','V'],['#aInv','T'],['#aGfx','G'],['#aCrew','C'],['#aLand','L'],['#pause','P'],['#fsBtn','U'],['#aOrders button[data-o="circle"]','1'],['#aOrders button[data-o="target"]','2'],['#aOrders button[data-o="straight"]','3'],['#aOrders button[data-o="home"]','4'],
+  ['#resumeBtn','Enter'],['#pauseMenu .menuBtn','M'],['#aeNext','Enter'],['#aeRetry','R'],['#aeFree','K'],['#aeMenu','M'],['#hgFly','Enter'],['#hgBack','Esc'],['#hgMPrev','↓'],['#hgMNext','↑']];
+function refreshHK(){if(mode!==4)return;for(const [q,k] of HK4)for(const el of document.querySelectorAll(q)){if(!el.querySelector(':scope>.hk')){el.classList.add('hkb');const b=document.createElement('kbd');b.className='hk';b.textContent=k;el.appendChild(b)}}
+  document.querySelectorAll('#hgList button').forEach((el,i)=>{if(i<9&&!el.querySelector(':scope>.hk')){el.classList.add('hkb');const b=document.createElement('kbd');b.className='hk';b.textContent=String(i+1);el.appendChild(b)}});
+  document.querySelectorAll('#hgStats button[data-up]').forEach((el,i)=>{const k=['Q','W','E','A','S','D'][i];if(k&&!el.querySelector(':scope>.hk')){el.classList.add('hkb');const b=document.createElement('kbd');b.className='hk';b.textContent=k;el.appendChild(b)}})}
+function hk4(e){const vis=id=>{const el=$(id);return el&&!el.hidden},clk=id=>{const el=typeof id==='string'?$(id):id;if(el&&!el.hidden&&!el.disabled){el.click();e.preventDefault();return true}return false},c=e.code;
+  if(vis('airEnd')){if(c==='Enter'||c==='NumpadEnter'||c==='Space')clk('aeNext');else if(c==='KeyR')clk('aeRetry');else if(c==='KeyK')clk('aeFree');else if(c==='KeyM'||c==='Escape')clk('aeMenu');return true}
+  if(vis('hangar')){const hs=[...document.querySelectorAll('#hgList button')];
+    if(c==='Enter'||c==='NumpadEnter')clk('hgFly');else if(c==='Escape'||c==='Backspace')clk('hgBack');
+    else if(c==='ArrowRight'||c==='ArrowLeft'){const i=hs.findIndex(b=>b.classList.contains('on')||b.getAttribute('aria-pressed')==='true'),j=((i<0?0:i)+(c==='ArrowRight'?1:-1)+hs.length)%hs.length;clk(hs[j])}
+    else if(c==='ArrowUp'||c==='BracketRight')clk('hgMNext');else if(c==='ArrowDown'||c==='BracketLeft')clk('hgMPrev');
+    else if(/^Digit[1-9]$/.test(c)){const b=hs[+c[5]-1];if(b)clk(b)}
+    else{const i=['KeyQ','KeyW','KeyE','KeyA','KeyS','KeyD'].indexOf(c);if(i>=0){const b=document.querySelectorAll('#hgStats button[data-up]')[i];if(b)clk(b)}}return true}
+  if(vis('pauseMenu')&&SKY.paused){if(c==='Enter'||c==='NumpadEnter')clk('resumeBtn');else if(c==='KeyM')clk(document.querySelector('#pauseMenu .menuBtn'));else return false;return true}
+  if(!SKY.running||SKY.paused)return false;
+  if(c==='KeyT')clk('aInv');else if(c==='KeyG')clk('aGfx');else if(c==='KeyZ'){SKY.rzoom=!SKY.rzoom;beep(700,.05,'triangle',.03)}else if(c==='KeyU')clk('fsBtn');return false}
 function togglePause(force){const G=mode===4?SKY:mode===2?A:mode===3?C:S;if(!G.running||(mode===2&&A.result))return;G.paused=force??!G.paused;G.firing=false;$('pauseMenu').hidden=!G.paused}
 $('pause').onclick=()=>togglePause();
 function openExit(){if(mode===0)return;const G=mode===4?SKY:mode===2?A:mode===3?C:S;if(G.running&&!(mode===2&&A.result)){G.paused=true;G.firing=false}$('pauseMenu').hidden=true;
@@ -3014,6 +3030,11 @@ function showHangar(cfg){const T=THREE,tx=air3.tx;mode=4;S.running=false;A.runni
   SKY={hangar:true,running:false,paused:false,scene:sc,cam,cfg,sel:idx,time:0,p:null};setHangarPlane(idx);
   $('hangar').hidden=false;renderHangar()}
 function setHangarPlane(i){const A4=SKY;if(A4.pg)A4.scene.remove(A4.pg);A4.sel=(i+PLANES.length)%PLANES.length;A4.pg=makePlane(PLANES[A4.sel]);A4.pg.position.y=2.25;A4.pg.traverse(o=>{if(o.isMesh)o.castShadow=true});A4.scene.add(A4.pg)}
+const MTIPS={strike:'flak cannot reach above about 420 m or below about 12 m. Climb high, then dive on the target and pull out low — or silence the AA guns first. Watch the red flak rings on the radar.',
+  recon:'only the photo matters. Fast planes get in and out before the flak finds them; stay outside the red rings on the radar between spots.',
+  escort:'the bomber cannot dodge. Stay close and hit the fighters before they reach it; keep the bomber out of the flak rings on the radar.',
+  defend:'the bombers come in over the open sea behind our airfield. Meet them offshore, far from enemy flak. A rear gunner and your wingman can take two at once.'};
+function hgMis(d){const A4=SKY;if(!A4.hangar||A4.cfg.camp)return;const top=(airSave().best||0)+1,L=clamp((A4.cfg.lvl||1)+d,1,top);if(L===(A4.cfg.lvl||1))return;A4.cfg=Object.assign({},A4.cfg,{lvl:L});beep(660,.05,'triangle',.03);renderHangar()}
 const MNAME={strike:'Strike',recon:'Reconnaissance',escort:'Bomber escort',defend:'Airfield defence'};
 const MEDALS=[['ace','Ace','5 enemy aircraft down',r=>r.air>=5],['dace','Double Ace','10 enemy aircraft down',r=>r.air>=10],['mc','Military Cross','5 missions won',r=>r.wins>=5],['dfc','Flying Cross','15 missions won',r=>r.wins>=15],
   ['iron','Iron Nerve','Land on the emergency strip',r=>r.strip>=1],['zep','Zeppelin Killer','Bring down a zeppelin',r=>r.zep>=1],['bust','Trench Buster','100 ground targets destroyed',r=>r.ground>=100],['shep','Shepherd','Win a bomber escort',r=>r.escort>=1]];
@@ -3024,16 +3045,19 @@ const AUP=[['Speed','v1',.04],['Agility','agi',.05],['Armour','hp',.08],['Firepo
 const aupCost=L=>Math.round(150*Math.pow(1.7,L)/10)*10;
 function effSpec(base){const sv=airSave(),u=(sv.up||{})[base.id]||{},q=Object.assign({},base);for(const [n,k,st] of AUP){const L=u[k]||0;if(!L)continue;q[k]=Number.isInteger(st)?base[k]+L*st:base[k]*(1+st*L)}if(u.v1)q.v0=base.v0*(1+.04*u.v1);return q}
 function buyAirUp(k){const A4=SKY,id=PLANES[A4.sel].id,sv=airSave();sv.up=sv.up||{};sv.up[id]=sv.up[id]||{};const L=sv.up[id][k]||0;if(L>=AUPMAX)return;const c=aupCost(L);if(walGet()<c){toast('Not enough credits','Fly missions or win battles to earn more');return}sv.up[id][k]=L+1;airStore(sv);walAdd(-c);toast(`−${fmtCr(c)}`,`${fmtCr(walGet())} left in the treasury`);beep(880,.08,'triangle',.05);setTimeout(()=>beep(1180,.1,'triangle',.05),70);renderHangar()}
-function renderHangar(){const A4=SKY,base=PLANES[A4.sel],q=effSpec(base),mx={v1:34*1.2,agi:1.4*1.25,hp:260*1.4,fp:2*4.6*15*1.3,bombs:12+5,fuel:600*1.5},sv=airSave(),u=(sv.up||{})[base.id]||{};
+function renderHangar(){setTimeout(refreshHK,0);const A4=SKY,base=PLANES[A4.sel],q=effSpec(base),mx={v1:34*1.2,agi:1.4*1.25,hp:260*1.4,fp:2*4.6*15*1.3,bombs:12+5,fuel:600*1.5},sv=airSave(),u=(sv.up||{})[base.id]||{};
   $('hgList').innerHTML=PLANES.map((pl,i)=>`<button type="button" data-i="${i}" class="${i===A4.sel?'on':''}"><b>${pl.name}</b><span>${pl.year}</span></button>`).join('');
   $('hgName').textContent=q.name;$('hgMeta').textContent=`${q.year} · ${q.wings.length===3?'triplane':'biplane'} · ${q.guns} gun${q.guns>1?'s':''}${q.gunner?' + rear gunner':''}`;$('hgDesc').textContent=q.desc;
   const val=(s2,k)=>k==='gunDmg'?(s2.guns*s2.gunDmg*s2.rate/mx.fp+(s2.gunner?.15:0)):s2[k]/mx[k];
   $('hgPts').textContent=fmtCr(walGet());$('hgSpend').textContent='Pick an upgrade: it shows the cost and what is left';{const r=pilotRec();$('hgPilot').innerHTML=`<b>${pilotRank(r)}</b> · ${r.air} air victories · ${r.wins} missions won`+(r.medals.length?`<span class="medals sm">${r.medals.map(id=>{const m=MEDALS.find(q=>q[0]===id);return `<span class="medal" title="${m[2]}"><i></i>${m[1]}</span>`}).join('')}</span>`:'')}
   $('hgStats').innerHTML=AUP.map(([n,k])=>{const L=u[k]||0,b0=Math.min(1,val(base,k)),b1=Math.min(1,val(q,k)),c=aupCost(L),full=L>=AUPMAX;
     return `<div class="svu" title="${full?'Max level':'Costs '+c+' · leaves '+((sv.pts||0)-c)}"><span>${n}</span><div class="bar"><i style="width:${Math.round(b0*100)}%"></i><b style="left:${Math.round(b0*100)}%;width:${Math.max(0,Math.round((b1-b0)*100))}%"></b></div><em>${'●'.repeat(L)}${'○'.repeat(AUPMAX-L)}</em><button type="button" data-up="${k}" ${full||(sv.pts||0)<c?'disabled':''}>${full?'MAX':'−'+c}</button></div>`}).join('');
+  {const sv2=airSave(),top=(sv2.best||0)+1,L=A4.cfg.lvl||1,mt=L===1?'strike':['strike','recon','escort','defend'][(L-1)%4];$('hgMis').hidden=!!A4.cfg.camp;$('hgTip').hidden=!!A4.cfg.camp;
+   $('hgMName').textContent=`Mission ${L} · ${MNAME[mt]}${L<top?' ✓':''}`;$('hgMPrev').disabled=L<=1;$('hgMNext').disabled=L>=top;$('hgTip').textContent='Tactics: '+MTIPS[mt]}
   $('hgFly').textContent=A4.cfg.camp?`Fly the raid in the ${q.name.split(' ').slice(-1)[0]}`:`Fly mission ${A4.cfg.lvl||1} · ${MNAME[A4.cfg.lvl===1||!A4.cfg.lvl?'strike':['strike','recon','escort','defend'][((A4.cfg.lvl||1)-1)%4]]}`}
 function drawHangar(){const A4=SKY,r=air3.r,cv=air3.cv,st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(cv._w!==w||cv._h!==h){cv._w=w;cv._h=h;r.setSize(w,h,false);A4.cam.aspect=w/h;A4.cam.updateProjectionMatrix()}
-  A4.time+=frameDt;A4.pg.rotation.y=A4.time*.35;A4.pg.userData.prop.rotation.z+=frameDt*4;if(!A4.noCam){const sh=w<h*1.2?0:4.6;A4.cam.position.set(12.5+sh*.5,4.8,16);A4.cam.lookAt(sh,1.5,0)}r.render(A4.scene,A4.cam);
+  A4.time+=frameDt;A4.pg.rotation.y=A4.time*.35;A4.pg.userData.prop.rotation.z+=frameDt*4;if(!A4.noCam){const pl=document.querySelector('#hangar .hgPanel'),hv=pl&&!$('hangar').hidden&&w>=h*1.2;if(hv){const sr=st.getBoundingClientRect(),fx=clamp((pl.getBoundingClientRect().left-sr.left)/w,.25,1),k=clamp(.7/fx,1,2.2);A4.cam.position.set(12.5*k,1.6+3.2*k,16*k);A4.cam.lookAt(0,1.8,0);const off=w*(.5-fx/2);if(off>1)A4.cam.setViewOffset(w,h,off,0,w,h);else A4.cam.clearViewOffset()}
+    else{A4.cam.clearViewOffset();const sh=w<h*1.2?0:4.6;A4.cam.position.set(12.5+sh*.5,4.8,16);A4.cam.lookAt(sh,1.5,0)}}r.render(A4.scene,A4.cam);
   const o=$('a2d');o.getContext('2d').clearRect(0,0,o.width,o.height)}
 function airInit(){if(air3)return air3;const T=THREE;
   const cv=document.createElement('canvas');cv.id='c3';cv.setAttribute('aria-label','3D flight view');$('stage').insertBefore(cv,$('c').nextSibling);
@@ -3472,7 +3496,7 @@ function buildAir(cfg){
   {const c=insideSpot(R,120,500);addTarget('dump',c.x,c.z)}if(diff>.3){const c=insideSpot(R,120,500);addTarget('dump',c.x,c.z)}
   {const c=insideSpot(R,200,600);addTarget('tent',c.x,c.z)}
   for(let i=0;i<nMg;i++){const t=A4.trenches[i%A4.trenches.length],u=(R()-.5)*t.L*.9;addTarget('mg',t.x+Math.cos(t.a)*u,t.z+Math.sin(t.a)*u)}
-  for(let i=0;i<nAA;i++){const c=insideSpot(R,60,600);addTarget('aa',c.x,c.z)}
+  for(let i=0;i<nAA;i++){let c=insideSpot(R,60,600);for(let j=0;j<25&&Math.hypot(c.x-HOME.x,c.z-HOME.z)<820;j++)c=insideSpot(R,60,600);addTarget('aa',c.x,c.z)}
   for(let i=0;i<nInf;i++){const t=A4.trenches[i%A4.trenches.length],u=(R()-.5)*t.L*.95;addTarget('inf',t.x+Math.cos(t.a)*u,t.z+Math.sin(t.a)*u)}
   for(let i=0;i<3+Math.round(diff*3);i++){let a,b;if(ISL.roads.length){const rd=ISL.roads[i%ISL.roads.length];a={x:rd[0],z:rd[1]};b={x:rd[2],z:rd[3]}}else{a=insideSpot(R,80,500);b=insideSpot(R,80,500)}addTarget('truck',a.x,a.z,{pa:a,pb:b,u:R()})}
   for(let i=0;i<2+Math.round(diff*3);i++){const a=R()*Math.PI*2,r=islandR(a)+90+R()*80;addTarget('boat',Math.cos(a)*r,Math.sin(a)*r)}
@@ -3484,7 +3508,7 @@ function buildAir(cfg){
     for(const c of spots.slice(0,4)){const t=addTarget('photo',c.x,c.z);t.ringR=45}}
   if(A4.mt==='escort'){const g=makePlane(PLANES.find(q=>q.id==='dh4'));g.scale.setScalar(1.05);scene.add(g);const wp=A4.targets.filter(t=>['art','dump','tent'].includes(t.type)).sort((a,b)=>Math.hypot(b.x-HOME.x,b.z-HOME.z)-Math.hypot(a.x-HOME.x,a.z-HOME.z)).slice(0,2);
     for(const t of wp){t.prim=true;A4.primTotal++}A4.esc={g,pos:new T.Vector3(HOME.x+25,110,HOME.z+60),v:new T.Vector3(0,0,22),hp:200,max:200,wp,i:0,dead:false,hit:0,bt:0};A4.fighterT=12}
-  if(A4.mt==='defend'){const waves=[[10,2],[55,2],[100,2],[140,1]];let k=0;for(const [tm,n] of waves)for(let i=0;i<n;i++){const a=Math.atan2(-HOME.z,-HOME.x)+rnd(-.7,.7),r2=ISL.R+300;const x=Math.cos(a)*r2,z=Math.sin(a)*r2;
+  if(A4.mt==='defend'){const waves=[[14,2],[62,2],[110,2],[155,1]];let k=0;for(const [tm,n] of waves)for(let i=0;i<n;i++){const a=Math.atan2(HOME.z,HOME.x)+rnd(-.6,.6),r2=1450+rnd(0,150);const x=HOME.x+Math.cos(a)*r2,z=HOME.z+Math.sin(a)*r2;
       const t=addTarget('gotha',x,z);t.y=115+rnd(-10,20);t.wait=tm+i*3;t.g.visible=false;const m=makePlane(FOES[1]);m.scale.setScalar(1.55);t.g.add(m);t.g.position.set(x,t.y,z);t.dir=new T.Vector3(HOME.x-x,0,HOME.z-z).normalize();k++}
     A4.fighterT=40;{const wf=PLANES.find(q=>q.id==='camel'&&q.id!==spec.id)||PLANES.find(q=>q.id!==spec.id)||PLANES[0],wg=makePlane(wf);wg.traverse(o=>{if(o.isMesh)o.castShadow=true});scene.add(wg);
       A4.wing={g:wg,pos:new T.Vector3(HOME.x+70,120,HOME.z+40),dir:new T.Vector3(0,0,1),cd:0,st:'hunt',stT:0,name:wf.name};wg.position.copy(A4.wing.pos)}}
@@ -3520,10 +3544,10 @@ function bindAirInput(cv){
   cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
   document.addEventListener('pointerlockchange',()=>{if(mode===4&&!document.pointerLockElement&&SKY.mouse){SKY.mouse={x:.5,y:.5}}});
   cv.addEventListener('wheel',e=>{if(mode!==4)return;SKY.p.th=clamp(SKY.p.th-Math.sign(e.deltaY)*.08,0,1);e.preventDefault()},{passive:false});
-  addEventListener('keydown',e=>{if(mode!==4)return;SKY.keys[e.code]=true;if(/^(Key[WASD]|Arrow)/.test(e.code))SKY.kbT=1.5;
+  addEventListener('keydown',e=>{if(mode!==4)return;if(e.repeat&&/^(Enter|NumpadEnter|Key[MKRQWEASD]|Digit|Arrow|Bracket)/.test(e.code)&&!SKY.running)return;if(hk4(e))return;(SKY.keys||(SKY.keys={}))[e.code]=true;if(/^(Key[WASD]|Arrow)/.test(e.code))SKY.kbT=1.5;
     if(e.code==='Space'){SKY.firing=true;e.preventDefault()}if(e.code==='KeyB'||e.code==='KeyE')dropBomb();if(e.code==='KeyV'){if(SKY.seat==='gunner')SKY.gview=1-SKY.gview;else SKY.view=1-SKY.view}if(e.code==='KeyC'&&SKY.spec&&SKY.spec.gunner)setSeat(SKY.seat==='gunner'?'pilot':'gunner');if(SKY.seat==='gunner'&&/^Digit[1-4]$/.test(e.code)){SKY.order=['circle','target','straight','home'][+e.code[5]-1];SKY.otgt=null;updOrders();toast('Pilot: '+ORD[SKY.order],'')}if(e.code==='KeyL')startLanding();
     if(e.code==='KeyP'||e.code==='Escape')togglePause()});
-  addEventListener('keyup',e=>{if(mode!==4)return;SKY.keys[e.code]=false;if(e.code==='Space')SKY.firing=false});
+  addEventListener('keyup',e=>{if(mode!==4)return;(SKY.keys||(SKY.keys={}))[e.code]=false;if(e.code==='Space')SKY.firing=false});
   const gb=$('aGun');gb.addEventListener('pointerdown',e=>{SKY.firing=true;e.preventDefault()});for(const ev of ['pointerup','pointercancel','pointerleave'])gb.addEventListener(ev,()=>SKY.firing=false);
   $('aBomb').addEventListener('pointerdown',e=>{dropBomb();e.preventDefault()});
   $('aThrUp').addEventListener('click',()=>{SKY.p.th=clamp(SKY.p.th+.15,0,1)});$('aThrDn').addEventListener('click',()=>{SKY.p.th=clamp(SKY.p.th-.15,0,1)});
@@ -3658,7 +3682,7 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
     const gh=gH(b.pos.x,b.pos.z);if(b.pos.y<=Math.max(0,gh)){b.life=0;if(Math.random()<.35)airFx(gh<0?'splash':'dust',b.pos.x,Math.max(0,gh)+.3,b.pos.z,1.4,gh<0?null:A4.P.mud);continue}
     for(const t of A4.targets){if(t.dead||b.life<=0)continue;if(t.type==='photo'||(t.wait&&t.wait>A4.time))continue;if(Math.abs(t.x-b.pos.x)+Math.abs(t.z-b.pos.z)>(t.type==='zep'?120:70))continue;
       const pts=t.parts?t.parts.map(u=>tp.set(0,0,u).applyQuaternion(t.g.quaternion).add(t.g.position).clone()):[{x:t.x,y:t.type==='inf'?t.y+1.2:(t.type==='fighter'||t.type==='zgun'?t.y:t.y+1.5),z:t.z}];
-      for(const q of pts){if(segDist(o,b.pos,q.x,q.y,q.z)<t.r+(t.type==='zep'?0:1.4)){hurtT(t,A4.gunDmg*(1+(A4.hpMul-1)*.35)*(b.wing?.4:1));if(!b.wing)A4.hits++;b.life=0;airFx('dust',b.pos.x,b.pos.y,b.pos.z,1,'#ffe08a');break}}}}
+      for(const q of pts){if(segDist(o,b.pos,q.x,q.y,q.z)<t.r+(t.type==='zep'?0:1.4)){hurtT(t,A4.gunDmg*(1+(A4.hpMul-1)*.35)*(b.wing?.5:1));if(!b.wing)A4.hits++;b.life=0;airFx('dust',b.pos.x,b.pos.y,b.pos.z,1,'#ffe08a');break}}}}
   A4.bullets=A4.bullets.filter(b=>{if(b.life>0)return true;A4.scene.remove(b.m);return false});
   // bombs
   for(const b of A4.bombs){b.vel.y-=30*dt;b.pos.addScaledVector(b.vel,dt);b.m.position.copy(b.pos);b.m.lookAt(b.pos.x+b.vel.x,b.pos.y+b.vel.y,b.pos.z+b.vel.z);
@@ -3689,7 +3713,7 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
   // fighters arrive
   A4.fighterT-=dt;if(A4.fighterT<=0&&(!A4.end||A4.free)){A4.fighterT=rnd(30,45)/(1+A4.tier*.4);const live=A4.targets.filter(t=>t.type==='fighter'&&!t.dead).length;
     const pk=A4.targets.find(t=>t.type==='parked'&&!t.dead);if(A4.mt==='escort')A4.fighterT=rnd(13,19)/(1+A4.tier*.3);else if(!pk&&ISL.efield)A4.fighterT*=2.5;
-    if(live<1+A4.tier+(A4.mt==='escort'?2:0)){const g=makePlane(pk?pk.fe:FOES[Math.floor(Math.random()*FOES.length)]);A4.scene.add(g);let pos,dir;
+    if(live<(A4.mt==='defend'?Math.min(2,1+A4.tier):1+A4.tier+(A4.mt==='escort'?2:0))){const g=makePlane(pk?pk.fe:FOES[Math.floor(Math.random()*FOES.length)]);A4.scene.add(g);let pos,dir;
       if(pk){pk.dead=true;A4.scene.remove(pk.g);const E=ISL.efield;pos=new T.Vector3(pk.x,pk.y+1,pk.z);dir=new T.Vector3(E.cx,.28,E.cz).normalize();toast('Enemy fighter taking off!','Bomb their airfield (red square) to stop them')}
       else{const a=rnd(0,6.28);pos=new T.Vector3(P.x+Math.cos(a)*600,clamp(P.y+rnd(-20,40),60,260),P.z+Math.sin(a)*600);dir=P.clone().sub(pos).normalize();toast('Enemy fighter!','Turn and shoot it down')}
       const t={type:'fighter',x:pos.x,y:pos.y,z:pos.z,r:5,hp:AIRT.fighter.hp*A4.hpMul,max:AIRT.fighter.hp*A4.hpMul,pts:20,prim:false,g,cd:1,dead:false,dir,st:pk?'climb':'hunt',stT:pk?6:0};g.traverse(o=>{if(o.isMesh)o.castShadow=true});A4.targets.push(t);beep(500,.3,'sawtooth',.04)}}
@@ -3723,7 +3747,7 @@ function updMission(dt){const A4=SKY,p=A4.p,T=THREE,P=p.pos;
   if(A4.mt==='defend'){for(const t of A4.targets){if(t.type!=='gotha'||t.dead)continue;if(t.wait>A4.time)continue;if(!t.g.visible){t.g.visible=true;if(!A4._wv||A4.time-A4._wv>5){A4._wv=A4.time;toast('Enemy bombers inbound!','They are heading for your airfield');beep(400,.4,'sawtooth',.05)}}
       t.x+=t.dir.x*24*dt;t.z+=t.dir.z*24*dt;t.g.position.set(t.x,t.y,t.z);t.g.lookAt(t.x+t.dir.x,t.y,t.z+t.dir.z);t.g.children[0].userData.prop&&(t.g.children[0].userData.prop.rotation.z+=dt*40);
       t.cd-=dt;if(t.cd<=0&&!p.dead&&!A4.auto&&Math.hypot(P.x-t.x,P.y-t.y,P.z-t.z)<160){t.cd=.3;emShoot(t,.9,1.2,'#ff6a4a')}
-      if(Math.hypot(t.x-HOME.x,t.z-HOME.z)<70){t.dead=true;A4.scene.remove(t.g);A4.primTotal--;A4.baseHp-=34;for(let i=0;i<5;i++)setTimeout(()=>SKY.scene&&blast3(HOME.x+rnd(-30,30),3.3,HOME.z+rnd(-80,80),12),i*180);boom(.3,1);toast('The airfield was bombed!',`Airfield ${Math.max(0,A4.baseHp)}%`);
+      if(Math.hypot(t.x-HOME.x,t.z-HOME.z)<70){t.dead=true;A4.scene.remove(t.g);A4.primTotal--;A4.baseHp-=22;for(let i=0;i<5;i++)setTimeout(()=>SKY.scene&&blast3(HOME.x+rnd(-30,30),3.3,HOME.z+rnd(-80,80),12),i*180);boom(.3,1);toast('The airfield was bombed!',`Airfield ${Math.max(0,A4.baseHp)}%`);
         if(A4.baseHp<=0&&!A4.end){A4.end={win:false,base:true};A4.endT=3}else if(A4.primDown>=A4.primTotal&&!A4.end){A4.end={win:true};A4.endT=3}updHud4()}}}}
 function splash(pos){for(let i=0;i<3;i++)airFx('splash',pos.x+rnd(-3,3),.5,pos.z+rnd(-3,3),8)}
 function updFighter(t,dt){const A4=SKY,p=A4.p,T=THREE,pos=new T.Vector3(t.x,t.y,t.z);t.stT-=dt;
@@ -3737,7 +3761,7 @@ function updFighter(t,dt){const A4=SKY,p=A4.p,T=THREE,pos=new T.Vector3(t.x,t.y,
   t.g.position.copy(pos);t.g.lookAt(pos.x+t.dir.x,pos.y+t.dir.y,pos.z+t.dir.z);t.g.rotateZ(clamp((want.x*t.dir.z-want.z*t.dir.x)*3,-1,1));t.g.userData.prop.rotation.z+=dt*50;
   t.cd-=dt;if(t.st==='hunt'&&d<240&&t.dir.dot(toP.normalize())>.97&&t.cd<=0&&!p.dead&&(t.onEsc||!A4.auto)){t.cd=.15;emShoot(t,1.1,1.2,'#ff8a5a',t.onEsc?A4.esc:null)}}
 function updWing(dt){const A4=SKY,W=A4.wing,T=THREE;if(!W)return;if(!W.hi&&!A4.auto){W.hi=1;toast('Wingman on station',W.name+' (blue on radar) will help defend the airfield')}const pos=W.pos;W.stT-=dt;
-  if(!W.tg||W.tg.dead||(W.tgT-=dt)<=0){W.tgT=4;const L=A4.targets.filter(q=>!q.dead&&!q.falling&&((q.type==='gotha'&&!(q.wait>A4.time))||q.type==='fighter'));const sc=q=>Math.hypot(q.x-pos.x,q.y-pos.y,q.z-pos.z)*(q.type==='gotha'?.6:1);W.tg=L.sort((a,b)=>sc(a)-sc(b))[0]||null}
+  if(!W.tg||W.tg.dead||(W.tgT-=dt)<=0){W.tgT=4;const L=A4.targets.filter(q=>!q.dead&&!q.falling&&((q.type==='gotha'&&!(q.wait>A4.time))||q.type==='fighter'));const sc=q=>Math.hypot(q.x-pos.x,q.y-pos.y,q.z-pos.z)*(q.type==='gotha'?.3:1);W.tg=L.sort((a,b)=>sc(a)-sc(b))[0]||null}
   const t=W.tg;let want,d=1e9,toT=null;
   if(t){const tv=t.dir?t.dir.clone().multiplyScalar(t.type==='gotha'?24:27):new T.Vector3();toT=new T.Vector3(t.x,t.y,t.z).sub(pos);d=toT.length();
     if(W.st==='break'){want=W.dir.clone().add(W.brk).normalize();if(W.stT<=0)W.st='hunt'}
@@ -3810,6 +3834,7 @@ function drawRadar(){const A4=SKY,p=A4.p,cv=$('radar');if(!cv)return;const s=cv.
   c.strokeStyle='rgba(150,115,70,.95)';c.lineWidth=1.3;for(const r2 of ISL.roads){const a=P(r2[0],r2[1]),b2=P(r2[2],r2[3]);c.beginPath();c.moveTo(a[0],a[1]);c.lineTo(b2[0],b2[1]);c.stroke()}
   for(const V of ISL.vil){const q=P(V.x,V.z);c.fillStyle='rgba(246,236,214,.85)';c.beginPath();c.arc(q[0],q[1],A4.rzoom?2.2:3.6,0,7);c.fill()}
   const sq=(x,z,col,fill,lab)=>{const q=P(x,z);c.save();c.translate(q[0],q[1]);c.rotate(-(hd+Math.PI));c.lineWidth=2;c.strokeStyle=col;c.fillStyle=col;fill?c.fillRect(-4.5,-4.5,9,9):c.strokeRect(-4,-4,8,8);if(lab){c.fillStyle=fill?'#0e1a22':col;c.font='900 7px Rubik,system-ui';c.textAlign='center';c.textBaseline='middle';c.fillText(lab,0,.5)}c.restore()};
+  c.fillStyle='rgba(255,77,94,.13)';c.strokeStyle='rgba(255,77,94,.55)';c.lineWidth=1;c.setLineDash([3,3]);for(const t of A4.targets){if(t.type!=='aa'||t.dead)continue;const q=P(t.x,t.z);c.beginPath();c.arc(q[0],q[1],420*sc,0,7);c.fill();c.stroke()}c.setLineDash([]);
   sq(HOME.x,HOME.z,'#36b9ff',1,'H');if(ISL.strip)sq(ISL.strip.x,ISL.strip.z,'#36b9ff',0);if(ISL.efield)sq(ISL.efield.x,ISL.efield.z,'#ff4d5e',0);
   if(A4.wing){const q=P(A4.wing.pos.x,A4.wing.pos.z);c.fillStyle='#36b9ff';c.beginPath();c.arc(q[0],q[1],3.6,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=1;c.stroke()}
   if(A4.esc&&!A4.esc.dead){const q=P(A4.esc.pos.x,A4.esc.pos.z);c.fillStyle='#4be38f';c.beginPath();c.arc(q[0],q[1],3.6,0,7);c.fill()}
@@ -3823,7 +3848,7 @@ function drawRadar(){const A4=SKY,p=A4.p,cv=$('radar');if(!cv)return;const s=cv.
   c.save();c.translate(R,R);c.rotate(hd+Math.PI);c.font='900 7.5px Rubik,system-ui';c.textAlign='center';c.textBaseline='middle';[['N',0],['E',Math.PI/2],['S',Math.PI],['W',-Math.PI/2]].forEach(([l,a])=>{const x=-Math.sin(a)*(R-5.2),y=-Math.cos(a)*(R-5.2);c.save();c.translate(-x,y);c.rotate(-(hd+Math.PI));c.fillStyle=l==='N'?'#ff4d5e':'#1a1200';c.fillText(l,0,.5);c.restore()});c.restore();
   const rim=(tx,tz,col,lab)=>{const dx=tx-p.pos.x,dz=tz-p.pos.z,dl=Math.hypot(dx,dz);if(dl*sc<=R-12)return;const a2=Math.atan2(dx,dz)-hd,x=R-Math.sin(a2)*(R-15),y=R-Math.cos(a2)*(R-15);c.save();c.translate(x,y);c.rotate(-a2+Math.PI);c.fillStyle=col;c.beginPath();c.moveTo(0,-5);c.lineTo(4,3);c.lineTo(-4,3);c.closePath();c.fill();c.restore();if(lab){c.fillStyle=col;c.font='800 7px Rubik,system-ui';c.textAlign='center';c.fillText(lab,x,y+(y>R?-7:10))}};
   rim(HOME.x,HOME.z,'#36b9ff','H');for(const t of A4.targets)if(t.prim&&!t.dead&&!(t.wait&&t.wait>A4.time))rim(t.x,t.z,'#ffc93c');
-  c.fillStyle='rgba(255,255,255,.75)';c.font='700 7.5px Rubik,system-ui';c.textAlign='center';c.fillText(A4.rzoom?'2.8 km · tap':'1.3 km · tap',R,s-12)}
+  c.fillStyle='rgba(255,255,255,.75)';c.font='700 7.5px Rubik,system-ui';c.textAlign='center';c.fillText(A4.rzoom?'2.8 km · Z':'1.3 km · Z',R,s-12)}
 const DMGP=[['eng',.2],['lw',.22],['rw',.22],['fus',.22],['tail',.14]];
 function drawDmg(){const A4=SKY,p=A4.p,cv=$('aDmg');if(!cv||!p)return;const W=Math.round(cv.clientWidth*2),H=Math.round(cv.clientHeight*2);if(!W||!H)return;if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H}
   const c=cv.getContext('2d'),PD=A4.pd||(A4.pd={eng:0,lw:0,rw:0,fus:0,tail:0,fl:{}}),lost=Math.max(0,p.max-p.hp);let sum=0;for(const [k] of DMGP)sum+=PD[k];if(sum>lost+.01){const f=sum?lost/sum:0;for(const [k,w] of DMGP)PD[k]*=f}else if(sum<lost-.01){const e=lost-sum;for(const [k,w] of DMGP)PD[k]+=e*w}
@@ -3845,7 +3870,7 @@ function updHud4(){drawDmg();{const v=$('vl4'),b=$('br4');if(v&&b&&(SKY._lay=(SK
   {const f=fwdOf(p.q),hd=Math.round((Math.atan2(-f.x,f.z)*180/Math.PI+360)%360);$('aThr').textContent=`THROTTLE ${Math.round(p.th*100)}%`;$('aHdg').textContent=`HDG ${String(hd).padStart(3,'0')}°`;$('aThrB').firstElementChild.style.width=Math.round(p.th*100)+'%'}
   const cnt={};for(const t of A4.targets)if(t.prim){const c=cnt[t.type]||(cnt[t.type]={n:0,d:0});c.n++;if(t.dead)c.d++}
   let html=Object.entries(cnt).map(([k,c])=>`<li class="${c.d>=c.n?'done':''}">${AIRT[k].name} ${c.d}/${c.n}</li>`).join('');if(A4.esc)html=`<li class="${A4.esc.dead?'':'done'}" style="text-decoration:none">Bomber ${A4.esc.dead?'LOST':Math.max(0,Math.round(A4.esc.hp/A4.esc.max*100))+'%'}</li>`+html;if(A4.mt==='defend')html=`<li style="text-decoration:none" class="done">Airfield ${Math.max(0,Math.round(A4.baseHp))}%</li>`+html;if(A4._oh!==html){A4._oh=html;$('aObjList').innerHTML=html}}
-function airEnd(){const A4=SKY;A4.running=false;A4.firing=false;if(document.pointerLockElement){try{document.exitPointerLock()}catch(_){}}const win=A4.end.win,acc=A4.shots?A4.hits/A4.shots:0;{const sv=airSave();A4.earnPts=Math.round(A4.score+(win?100+A4.lvl*20:0));
+function airEnd(){setTimeout(refreshHK,0);const A4=SKY;A4.running=false;A4.firing=false;if(document.pointerLockElement){try{document.exitPointerLock()}catch(_){}}const win=A4.end.win,acc=A4.shots?A4.hits/A4.shots:0;{const sv=airSave();A4.earnPts=Math.round(A4.score+(win?100+A4.lvl*20:0));
     const r=pilotRec();r.air+=A4.airKills||0;r.wins+=win?1:0;r.strip+=A4.usedStrip?1:0;r.zep+=A4.zepKill?1:0;r.ground+=A4.targets.filter(t=>t.dead&&!['fighter','gotha','zep','zgun','photo'].includes(t.type)).length;r.escort+=win&&A4.mt==='escort'?1:0;
     const rk0=pilotRank(sv.rec?Object.assign(pilotRec(),sv.rec):r);A4.newMedals=MEDALS.filter(m=>!r.medals.includes(m[0])&&m[3](r));for(const m of A4.newMedals)r.medals.push(m[0]);A4.newRank=pilotRank(r)!==pilotRank(Object.assign({},r,{air:r.air-(A4.airKills||0),wins:r.wins-(win?1:0)}))?pilotRank(r):null;sv.rec=r;airStore(sv)}
   const prim=A4.primDown/Math.max(1,A4.primTotal),others=A4.targets.filter(t=>!t.prim&&t.type!=='fighter'&&t.type!=='zgun'),oK=others.filter(t=>t.dead).length/Math.max(1,others.length);
@@ -3871,6 +3896,7 @@ const spendPrev=e=>{const b=e.target.closest('button[data-up]');if(!b)return;con
 $('hgStats').addEventListener('mouseover',spendPrev);$('hgStats').addEventListener('focusin',spendPrev);$('hgStats').addEventListener('touchstart',spendPrev,{passive:true});
 $('hgStats').addEventListener('click',e=>{const b=e.target.closest('button[data-up]');if(b&&!b.disabled)buyAirUp(b.dataset.up)});
 $('hgList').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(b){setHangarPlane(+b.dataset.i);renderHangar();beep(520,.08,'triangle',.04)}});
+$('hgMPrev').addEventListener('click',()=>hgMis(-1));$('hgMNext').addEventListener('click',()=>hgMis(1));
 $('hgFly').addEventListener('click',()=>{const A4=SKY,cfg=Object.assign({},A4.cfg,{plane:PLANES[A4.sel].id});const sv=airSave();sv.plane=cfg.plane;airStore(sv);$('hangar').hidden=true;SKY.hangar=false;try{buildAir(cfg)}catch(e){showErr(e)}});
 $('hgBack').addEventListener('click',()=>{const cfg=SKY.cfg;leaveAir();if(cfg&&cfg.camp){enterMap();setPhase('plan')}else goMenu()});
 $('aeRetry').addEventListener('click',()=>{$('airEnd').hidden=true;startAir({lvl:SKY.lvl})});
@@ -3888,7 +3914,7 @@ function loop(t){
   {const ex=mode!==0&&$('startMenu').hidden;if(ex!==exitShown){exitShown=ex;$('exitBtn').hidden=!ex}}
   if(mode===2){if(A.running&&!A.paused)update2(dt);draw2()}
   else if(mode===3){if(C.running&&!C.paused)update3(dt);draw3()}
-  else if(mode===4){if(document.pointerLockElement&&(!SKY.running||SKY.paused||SKY.hangar)){try{document.exitPointerLock()}catch(_){}}if(SKY.running&&!SKY.paused)updAir(dt);if(SKY.scene&&air3)drawAir();hud4T-=dt;if(hud4T<=0){hud4T=.1;updHud4()}}
+  else if(mode===4){if((refreshHK.n=(refreshHK.n||0)+1)%15===1)refreshHK();if(document.pointerLockElement&&(!SKY.running||SKY.paused||SKY.hangar)){try{document.exitPointerLock()}catch(_){}}if(SKY.running&&!SKY.paused)updAir(dt);if(SKY.scene&&air3)drawAir();hud4T-=dt;if(hud4T<=0){hud4T=.1;updHud4()}}
   else{if(live())update(dt);draw()}
   }catch(e){showErr(e)}
 }
