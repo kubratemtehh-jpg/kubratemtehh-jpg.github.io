@@ -309,7 +309,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
         </div>
       <div class="chap c4">
           <svg viewBox="0 0 24 24" fill="#ffc93c"><rect x="2" y="7" width="20" height="2.2" rx="1"/><rect x="3" y="12.5" width="18" height="2" rx="1"/><rect x="10" y="4" width="4" height="15" rx="2"/><rect x="8" y="18" width="8" height="2" rx="1"/><circle cx="12" cy="3" r="1.6" fill="#fff"/></svg>
-          <span class="tag">Chapter 4 · 3D · Training · v46</span><h2>Sky Raiders</h2>
+          <span class="tag">Chapter 4 · 3D · Training · v47</span><h2>Sky Raiders</h2>
           <p>Fly a First World War biplane anywhere over an enemy island in 3D. Strafe trenches, bomb the guns, dogfight, and bring down the zeppelin.</p>
           <span class="stars" id="ch4Info"></span>
           <div class="row2"><button class="go" id="ch4Btn" type="button">Fly</button><button class="ghost" id="ch4Reset" type="button" hidden>Mission 1</button></div>
@@ -3577,16 +3577,24 @@ function steerTo(D){const p=SKY.p,inv=p.q.clone().invert(),d=D.clone().normalize
 function aimVec(){const a=SKY.aim;return new THREE.Vector3(Math.sin(a.yaw)*Math.cos(a.pitch),Math.sin(a.pitch),Math.cos(a.yaw)*Math.cos(a.pitch))}
 function startLanding(){const T=THREE;const A4=SKY,p=A4.p;if(A4.running&&A4.auto&&A4.auto.ph==='service'){const ob=A4.auto;A4.auto={ph:'takeoff',t:0,base:ob.base,dir:ob.dir};toast('Taking off','');return}if(!A4.running||A4.auto||p.dead||(A4.end&&!A4.free))return;const nb=nearBase(p.pos),d=nb.d,B=nb.b;
   if(d>520){toast('Too far from an airfield','Fly to a blue square on the radar');return}
-  let dir=B.dir.clone();{const f=fwdOf(p.q);if(!B.home&&f.x*dir.x+f.z*dir.z<0)dir.negate()}
-  A4.auto={ph:'land',t:0,p0:p.pos.clone(),f0:fwdOf(p.q),dur:clamp(d/22,4,20),dir,base:B,sp0:22};toast('Landing',B.home?'The ground crew will rearm and repair you':'Emergency strip: patch-up repairs and fuel, no bombs');A4.firing=false}
+  let dir=B.dir.clone();{const f=fwdOf(p.q),hf=Math.atan2(f.x,f.z),ang=(a,b)=>Math.abs(((a-b+3*Math.PI)%(2*Math.PI))-Math.PI),cost=dd=>{const gx=B.x-dd.x*(B.L*.42+220),gz=B.z-dd.z*(B.L*.42+220),tg=Math.atan2(gx-p.pos.x,gz-p.pos.z);return Math.hypot(gx-p.pos.x,gz-p.pos.z)+55*ang(hf,tg)+55*ang(tg,Math.atan2(dd.x,dd.z))};if(cost(dir.clone().negate())<cost(dir))dir.negate()}
+  {const f0=p.v.lengthSq()>1?p.v.clone().normalize():fwdOf(p.q);A4.auto={ph:'land',t:0,yaw:Math.atan2(f0.x,f0.z),v:clamp(p.s||22,16,40),dir,base:B,sp0:22,bank:0,stage:0}}toast('Landing',B.home?'The ground crew will rearm and repair you':'Emergency strip: patch-up repairs and fuel, no bombs');A4.firing=false}
 function bases(){const T=THREE,b=[{x:HOME.x,z:HOME.z,y:3.25+1.9,dir:new T.Vector3(0,0,1),L:180,W:14,home:1}];const S2=ISL.strip;if(S2)b.push({x:S2.x,z:S2.z,y:S2.h+1.9,dir:new T.Vector3(S2.cx,0,S2.cz),L:S2.L,W:S2.W,home:0});return b}
 function nearBase(P){let best=null,bd=1e9;for(const b of bases()){const d=Math.hypot(P.x-b.x,P.z-b.z);if(d<bd){bd=d;best=b}}return{b:best,d:bd}}
 function bez(a,b,c,d,t){const u=1-t;return a.clone().multiplyScalar(u*u*u).add(b.clone().multiplyScalar(3*u*u*t)).add(c.clone().multiplyScalar(3*u*t*t)).add(d.clone().multiplyScalar(t*t*t))}
 function runAuto(dt){const A4=SKY,p=A4.p,au=A4.auto,T=THREE;au.t+=dt;const gy=3.25+1.9;
-  const B=au.base||bases()[0],bd=au.dir||B.dir;if(au.ph==='land'){const P3=new T.Vector3(B.x,B.y,B.z).addScaledVector(bd,-B.L*.42),P2=P3.clone().addScaledVector(bd,-Math.max(80,au.p0.distanceTo(P3)*.35)).setY(B.y+14),P1=au.p0.clone().add(au.f0.clone().multiplyScalar(au.p0.distanceTo(P3)*.35));
-    const k=Math.min(1,au.t/au.dur),np=bez(au.p0,P1,P2,P3,k),dir=np.clone().sub(p.pos);if(dir.lengthSq()>1e-4)p.q.slerp(qLook(dir.normalize()),Math.min(1,dt*6));p.v.copy(dir).divideScalar(Math.max(dt,1e-3));p.pos.copy(np);p.s=24;
-    if(k>=1){au.ph='roll';au.t=0}}
-  else if(au.ph==='roll'){const d=au.dir||new T.Vector3(0,0,1),sp=Math.max(0,(au.sp0||22)*(1-au.t/2.2));p.q.slerp(qLook(d),Math.min(1,dt*5));p.pos.addScaledVector(d,sp*dt);p.pos.y=B.y;p.s=sp;p.v.copy(d).multiplyScalar(sp);if(au.t>=2.2){au.ph='service';au.t=0;toast(B.home?'Ground crew at work':'Emergency strip',B.home?'Repairs, fuel and ammunition':'Patch-up repairs, fuel and ammunition · no bombs here')}}
+  const B=au.base||bases()[0],bd=au.dir||B.dir;if(au.ph==='land'){const d=bd,P3=new T.Vector3(B.x,B.y,B.z).addScaledVector(d,-B.L*.42),rel=p.pos.clone().sub(P3),along=rel.x*d.x+rel.z*d.z,lat=rel.x*d.z-rel.z*d.x,cy=Math.cos(au.yaw),sy=Math.sin(au.yaw),hdot=sy*d.x+cy*d.z;
+    if(au.stage===0&&along<-60&&along>-480&&Math.abs(lat)<Math.max(30,-along*.4)&&hdot>.55)au.stage=1;
+    let tx,tz;if(au.stage===0){const G=P3.clone().addScaledVector(d,-220);tx=G.x;tz=G.z}else{const ah=along+Math.max(40,-along*.5);tx=P3.x+d.x*ah;tz=P3.z+d.z*ah}
+    let want=Math.atan2(tx-p.pos.x,tz-p.pos.z)-au.yaw;want=((want+3*Math.PI)%(2*Math.PI))-Math.PI;const yr=clamp(want*1.3,-.6,.6);au.yr=(au.yr||0)+(yr-(au.yr||0))*Math.min(1,dt*2);au.yaw+=au.yr*dt;
+    const vt=au.stage?clamp(20-along*.04,20,26):31;au.v+=(vt-au.v)*Math.min(1,dt*.5);const dist=Math.hypot(rel.x,rel.z),gy=au.stage?B.y+Math.max(0,-along)*.085-(along>-25?1.5:0):Math.max(B.y+14,Math.min(p.pos.y,B.y+dist*.085));
+    const vy=clamp((gy-p.pos.y)*.7,-6.5,3)*(au.stage&&along>-25?.5:1);au.vy=(au.vy||0)+(vy-(au.vy||0))*Math.min(1,dt*1.5);
+    const nd=new T.Vector3(Math.sin(au.yaw),0,Math.cos(au.yaw));p.pos.addScaledVector(nd,au.v*dt);p.pos.y=Math.max(p.pos.y+au.vy*dt,au.stage&&Math.abs(lat)<25&&along>-90?B.y:Math.max(0,gH(p.pos.x,p.pos.z))+3,B.y);
+    p.v.copy(nd).multiplyScalar(au.v);p.v.y=au.vy;const tb=clamp(-au.yr*1.3,-.6,.6)*(au.stage&&along>-40?0:1);au.bank+=(tb-au.bank)*Math.min(1,dt*2.5);
+    const ql=qLook(p.v.clone().normalize()).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),au.bank));p.q.slerp(ql,Math.min(1,dt*5));p.s=au.v;
+    if(au.stage&&p.pos.y<=B.y+.05&&along>-30){au.ph='roll';au.t=0;au.sp0=au.v;au.rl=lat}else if(au.stage&&along>B.L*.25){if(p.pos.y<B.y+2.5){au.ph='roll';au.t=0;au.sp0=au.v;au.rl=lat}else{au.stage=0;toast('Going around','Too high for the runway · lining up again')}}
+    if(au.t>90){p.pos.copy(P3);au.ph='roll';au.t=0;au.sp0=20}}
+  else if(au.ph==='roll'){const d=au.dir||new T.Vector3(0,0,1),RT=3,sp=Math.max(0,(au.sp0||22)*(1-au.t/RT)*(1-au.t/RT*.0));p.q.slerp(qLook(d),Math.min(1,dt*3));p.pos.addScaledVector(d,sp*dt);p.pos.y+=(B.y-p.pos.y)*Math.min(1,dt*6);if(au.rl){const c=au.rl*Math.min(1,dt*2);p.pos.x-=d.z*c;p.pos.z+=d.x*c;au.rl-=c}p.s=sp;p.v.copy(d).multiplyScalar(sp);if(au.t>=RT){au.ph='service';au.t=0;toast(B.home?'Ground crew at work':'Emergency strip',B.home?'Repairs, fuel and ammunition':'Patch-up repairs, fuel and ammunition · no bombs here')}}
   else if(au.ph==='service'){p.s=0;p.v.set(0,0,0);p.th=.85;p.heat=0;p.over=false;p.hp=Math.min(B.home?p.max:Math.max(p.hp,p.max*.7),p.hp+p.max*dt/6);p.fuel=Math.min(1,p.fuel+dt/5);p.ammo=Math.min(p.ammoMax,p.ammo+p.ammoMax*dt/4);au.bt=(au.bt||0)+dt;if(B.home&&au.bt>.6&&p.bombs<p.bombsMax){au.bt=0;p.bombs++}
     if(B.home&&p.hp>=p.max&&(A4.holes||A4.flaps&&A4.flaps.length)){A4.pg.children.filter(c=>c.geometry===air3.geo.circ&&c.material.polygonOffset).forEach(c=>A4.pg.remove(c));for(const f of A4.flaps||[])A4.pg.remove(f);A4.flaps=[];A4.holes=0;A4.rollBias=0}
     if(!B.home)A4.usedStrip=1;
@@ -3641,7 +3649,7 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
     if(A4.seat==='gunner'){A4.aimDir=aiPilotDir();{const d=A4.aimDir,st=A4.spec.stall,lim=p.s<st+4?-.07:clamp((p.s-st-4)*.025,0,.14);d.y=clamp(d.y,-.25,lim);d.normalize()}if(A4.order!=='home'){const far=(A4.mt==='defend'||A4.mt==='escort')&&(A4.order==='target'||(A4.mt==='escort'&&A4.order==='circle'&&A4.esc&&Math.hypot(p.pos.x-A4.esc.pos.x,p.pos.z-A4.esc.pos.z)>180));p.th=far?1:A4.order==='target'?.85:.92}}
     if(A4.aimDir){({ip,ir}=steerTo(A4.aimDir))}
     else if(A4.kbT>0||A4.stick){const sx=A4.stick?A4.input.x:(k.KeyD||k.ArrowRight?1:0)-(k.KeyA||k.ArrowLeft?1:0),sy=A4.stick?A4.input.y:((k.KeyW||k.ArrowUp?1:0)-(k.KeyS||k.ArrowDown?1:0))*(A4.inv?-1:1);
-      ir=clamp((sx*1.05-bankOf(p.q))*2,-1,1);ip=sy+Math.abs(sx)*.22;if(Math.abs(sy)<.08)ip+=-fwdOf(p.q).y*2.6}
+      ir=clamp((sx*1.05-bankOf(p.q))*(sx?2:1.1),-1,1);ip=sy+Math.abs(sx)*.22;if(Math.abs(sy)<.08)ip+=-fwdOf(p.q).y*2.6}
     else if(A4.mouse&&!isTouch){const f0=fwdOf(p.q);if(!A4.aim)A4.aim={yaw:Math.atan2(f0.x,f0.z),pitch:Math.asin(clamp(f0.y,-1,1))};
       if(document.pointerLockElement!==air3.cv){const mx=A4.mouse.x-.5,my=A4.mouse.y-.5,dz=v=>Math.abs(v)<.03?0:v-Math.sign(v)*.03;A4.aim.yaw-=dz(mx)*1.35*dt;A4.aim.pitch=clamp(A4.aim.pitch-dz(my)*1.05*dt,-1,1)}
       {const fy=Math.atan2(f0.x,f0.z),fp=Math.asin(clamp(f0.y,-1,1));let dy=((A4.aim.yaw-fy)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;const CY=.75,CP=.45;if(Math.abs(dy)>CY)A4.aim.yaw=fy+Math.sign(dy)*(CY+(Math.abs(dy)-CY)*Math.max(0,1-dt*4));
@@ -3655,6 +3663,7 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
     const f=fwdOf(p.q),gnd=Math.max(0,gH(p.pos.x,p.pos.z));
     const SP=A4.spec;if(p.s<SP.stall){A4.warn='STALL · GIVE IT GAS';ip=Math.min(ip,-(SP.stall-p.s)*.1)}else if(p.s<SP.stall+3.5)A4.warn='LOW SPEED · GIVE IT GAS';
     p.fuel=Math.max(0,p.fuel-dt*(.25+.75*p.th)/SP.fuel);if(p.fuel<=0){p.th=0;A4.warn=A4.warn||'OUT OF FUEL · GLIDE HOME'}else if(p.fuel<.2&&!A4.warn)A4.warn='LOW FUEL · RETURN TO BASE';
+    {const sm=Math.min(1,dt*5.5);A4.ipS=(A4.ipS||0)+(ip-(A4.ipS||0))*sm;A4.irS=(A4.irS||0)+(ir-(A4.irS||0))*sm;if(!(p.s<SP.stall))ip=A4.ipS;else A4.ipS=ip;ir=A4.irS}
     const dmg=1-p.hp/p.max,agil=(.5+p.s/70)*A4.eng*SP.agi*(1-.25*dmg);ir=clamp(ir+(A4.rollBias||0)*dmg*1.4,-1,1);A4.ip=ip;A4.ir=ir;
     p.q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),-ip*.45*agil*dt));
     p.q.multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),ir*.8*agil*dt));
