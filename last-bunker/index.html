@@ -309,7 +309,7 @@ button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
         </div>
       <div class="chap c4">
           <svg viewBox="0 0 24 24" fill="#ffc93c"><rect x="2" y="7" width="20" height="2.2" rx="1"/><rect x="3" y="12.5" width="18" height="2" rx="1"/><rect x="10" y="4" width="4" height="15" rx="2"/><rect x="8" y="18" width="8" height="2" rx="1"/><circle cx="12" cy="3" r="1.6" fill="#fff"/></svg>
-          <span class="tag">Chapter 4 · 3D · Training · v48</span><h2>Sky Raiders</h2>
+          <span class="tag">Chapter 4 · 3D · Training · v49</span><h2>Sky Raiders</h2>
           <p>Fly a First World War biplane anywhere over an enemy island in 3D. Strafe trenches, bomb the guns, dogfight, and bring down the zeppelin.</p>
           <span class="stars" id="ch4Info"></span>
           <div class="row2"><button class="go" id="ch4Btn" type="button">Fly</button><button class="ghost" id="ch4Reset" type="button" hidden>Mission 1</button></div>
@@ -3653,8 +3653,8 @@ function updAir(dt){const A4=SKY,p=A4.p,T=THREE;A4.time+=dt;
     else if(A4.mouse&&!isTouch){const f0=fwdOf(p.q);if(!A4.aim)A4.aim={yaw:Math.atan2(f0.x,f0.z),pitch:Math.asin(clamp(f0.y,-1,1))};
       if(document.pointerLockElement!==air3.cv){const mx=A4.mouse.x-.5,my=A4.mouse.y-.5,dz=v=>Math.abs(v)<.03?0:v-Math.sign(v)*.03;A4.aim.yaw-=dz(mx)*1.35*dt;A4.aim.pitch=clamp(A4.aim.pitch-dz(my)*1.05*dt,-1,1)}
       {const fy=Math.atan2(f0.x,f0.z),fp=Math.asin(clamp(f0.y,-1,1));let dy=((A4.aim.yaw-fy)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI;const CY=.75,CP=.45;if(Math.abs(dy)>CY)A4.aim.yaw=fy+Math.sign(dy)*(CY+(Math.abs(dy)-CY)*Math.max(0,1-dt*4));
-       A4.aim.pitch=clamp(A4.aim.pitch,Math.max(-.75,fp-CP),Math.min(.6,fp+CP));const st=A4.spec.stall;if(p.s<st+6)A4.aim.pitch=Math.min(A4.aim.pitch,p.s<st+2?-.08:.06);const ga=Math.max(0,gH(p.pos.x,p.pos.z));if(p.pos.y+Math.min(0,p.v.y)*2.2-ga<9)A4.aim.pitch=Math.max(A4.aim.pitch,.1)}
-      ({ip,ir}=steerTo(aimVec()));{const st=A4.spec.stall,mg=p.s-st;if(mg<6){const b=bankOf(p.q),lim=.25+Math.max(0,mg)*.08;if(Math.abs(b)>lim)ir=clamp(-(b-Math.sign(b)*lim)*2.5,-1,1);ip=Math.min(ip,mg<3?-.25:.15)}}}
+       A4.aim.pitch=clamp(A4.aim.pitch,Math.max(-.75,fp-CP),Math.min(.6,fp+CP));A4._pr=A4.aim.pitch;const st=A4.spec.stall,LB=nearBase(p.pos),lb=LB.b,lf=fwdOf(p.q),lnd=A4.lnd=LB.d<lb.L/2+340&&p.pos.y-lb.y<70&&Math.abs(lf.x*lb.dir.x+lf.z*lb.dir.z)>.75;if(p.s<st+(lnd?1:6))A4.aim.pitch=Math.min(A4.aim.pitch,p.s<st+(lnd?-1:2)?-.08:.06);const ga=Math.max(0,gH(p.pos.x,p.pos.z));if(!lnd&&p.pos.y+Math.min(0,p.v.y)*2.2-ga<9)A4.aim.pitch=Math.max(A4.aim.pitch,.1)}
+      ({ip,ir}=steerTo(aimVec()));if(A4._pr!=null){A4.aim.pitch=A4._pr;A4._pr=null}{const st=A4.spec.stall,mg=p.s-st;if(mg<6){const b=bankOf(p.q),lim=.25+Math.max(0,mg)*.08;if(Math.abs(b)>lim)ir=clamp(-(b-Math.sign(b)*lim)*2.5,-1,1);if(!A4.lnd||mg<0)ip=Math.min(ip,mg<3?-.25:.15)}}}
     else{ir=clamp(-bankOf(p.q)*1.2,-1,1);ip=-fwdOf(p.q).y*2.6}
     if(k.KeyR)p.th=clamp(p.th+dt*.6,0,1);if(k.KeyF)p.th=clamp(p.th-dt*.6,0,1);
     // keep away from the edge of the world and the ground
